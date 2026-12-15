@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第35回 鍼灸国試対策｜Phase 1 緊急止血Web問題集（全50問）</title>
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              200: '#bcccdc',
+              600: '#243b53',
+              700: '#1e3a5f',
+              800: '#102a43',
+              900: '#0a1929',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* タブバーの横スクロールバーを非表示（スマホ操作性向上） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* アコーディオン展開アニメーション */
+    .accordion-content {
+      transition: all 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="bg-navy-800 text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-bold tracking-wider text-sky-300 uppercase">第35回 はり師・きゅう師国家試験対策</p>
+          <h1 class="text-base sm:text-xl font-bold leading-snug mt-0.5">Phase 1 緊急止血Web問題集（全50問）</h1>
+        </div>
+        <span id="headerStatusBadge" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-navy-700 border border-sky-400/40 text-sky-200">
+          演習中
+        </span>
+      </div>
+
+      <!-- モード切替タブ -->
+      <nav class="mt-3 -mx-4 px-4 overflow-x-auto no-scrollbar flex gap-2 pb-1" aria-label="出題モード切替">
+        <button data-mode="all" class="mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-white text-navy-800 shadow-sm">
+          すべて（50問）
+        </button>
+        <button data-mode="redcard" class="mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-navy-700/80 text-slate-200 hover:bg-navy-700">
+          🔴 レッドカード（11問）
+        </button>
+        <button data-mode="am32" class="mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-navy-700/80 text-slate-200 hover:bg-navy-700">
+          📘 32回午前 〇誤答（27問）
+        </button>
+        <button data-mode="pm31" class="mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-navy-700/80 text-slate-200 hover:bg-navy-700">
+          📙 31回午後 理論・概論（12問）
+        </button>
+        <button data-mode="review" class="mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-navy-700/80 text-slate-200 hover:bg-navy-700">
+          🔁 要復習ストック（<span id="reviewTabCount">0</span>問）
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- スティッキー・プログレスバー＆〇定義リマインダー -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-2.5">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
+        <span id="currentModeLabel" class="truncate text-navy-700">すべて（50問）</span>
+        <span class="shrink-0 ml-2">回答済：<span id="answeredCount" class="text-navy-800 text-sm">0</span> / <span id="totalCount">50</span> 問</span>
+      </div>
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-navy-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+      </div>
+      <p class="mt-1.5 text-[11px] text-slate-500 leading-tight">
+        ※他3肢を言葉で否定できなければ絶対に<strong class="text-amber-700">△</strong>・<strong class="text-rose-700">✕</strong>を選ぶこと（選択肢＋確信度の両方で回答済）
+      </p>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 py-5 pb-28">
+
+    <!-- 採点結果サマリーダッシュボード（採点後に表示） -->
+    <section id="resultDashboard" class="hidden mb-6 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-navy-800 text-white px-4 py-3 flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-bold flex items-center gap-2">
+          <span>📊</span> 厳格採点ダッシュボード
+        </h2>
+        <span id="gradedTimestamp" class="text-[11px] text-slate-300"></span>
+      </div>
+
+      <div class="p-4">
+        <!-- 4指標カード -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- 素点 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-slate-500">素点（見かけ）</p>
+            <p class="mt-1 text-xl font-black text-slate-800">
+              <span id="statRawScore">0</span><span class="text-xs font-bold text-slate-500"> / <span id="statRawTotal">0</span></span>
+            </p>
+            <p id="statRawPct" class="text-xs font-bold text-slate-600 mt-0.5">0.0%</p>
+          </div>
+          <!-- 真の実力点 -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-emerald-700">真の実力点（〇正解）</p>
+            <p class="mt-1 text-xl font-black text-emerald-800">
+              <span id="statTrueScore">0</span><span class="text-xs font-bold text-emerald-600"> / <span id="statTrueTotal">0</span></span>
+            </p>
+            <p id="statTruePct" class="text-xs font-bold text-emerald-700 mt-0.5">0.0%</p>
+          </div>
+          <!-- 〇的中率 -->
+          <div id="statCircleBox" class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-sky-800">〇的中率（〇誤答）</p>
+            <p id="statCirclePct" class="mt-1 text-xl font-black text-sky-900">0.0%</p>
+            <p id="statCircleMiss" class="text-xs font-bold text-sky-700 mt-0.5">〇誤答：0問</p>
+          </div>
+          <!-- 要復習ストック -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-amber-800">要復習ストック</p>
+            <p class="mt-1 text-xl font-black text-amber-900">
+              <span id="statReviewCount">0</span><span class="text-xs font-bold text-amber-700"> 問</span>
+            </p>
+            <p class="text-[11px] font-medium text-amber-700 mt-0.5">不正解＋△✕正解</p>
+          </div>
+        </div>
+
+        <!-- 〇誤答アラート -->
+        <div id="circleMissAlert" class="hidden mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-800 font-bold leading-relaxed">
+          ⚠️ 〇誤答が <span id="circleMissAlertCount">0</span> 問あります！過信・対比逆転のサインです。下のフィルターで「🔴 最優先：〇誤答のみ」に絞り、裏解答を必ず読み込んでください。
+        </div>
+
+        <!-- アクションボタン群 -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button id="copyReportBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-navy-700 hover:bg-navy-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+            <span>📋</span> 結果をテキストコピー（報告用）
+          </button>
+          <button id="retryReviewBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+            <span>🔁</span> 要復習ストックだけで再挑戦
+          </button>
+          <button id="retryAllBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-[0.99] text-slate-800 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+            <span>🔄</span> このセットを最初からやり直す
+          </button>
+        </div>
+
+        <!-- 結果フィルター＆一括展開 -->
+        <div class="mt-4 pt-3 border-t border-slate-200 flex flex-col gap-2.5">
+          <div class="flex flex-wrap gap-1.5" id="resultFilterGroup">
+            <button data-filter="all" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-700 text-white">
+              すべて
+            </button>
+            <button data-filter="circle_miss" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              🔴 最優先：〇誤答のみ
+            </button>
+            <button data-filter="review" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              ⚠️ 要復習ストック
+            </button>
+            <button data-filter="clear" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              ✅ 完全クリア（〇正解）
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="expandAllBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">
+              📖 裏解答をすべて展開
+            </button>
+            <button id="collapseAllBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">
+              📕 すべて閉じる
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 空状態メッセージ（要復習ストックが0件のとき等） -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+      <p class="text-3xl mb-2">✨</p>
+      <p id="emptyStateTitle" class="text-base font-bold text-slate-800">該当する問題がありません</p>
+      <p id="emptyStateDesc" class="text-xs sm:text-sm text-slate-500 mt-1">別のモードタブ、またはフィルターを選択してください。</p>
+    </div>
+
+    <!-- 問題リストコンテナ -->
+    <div id="questionList" class="space-y-4"></div>
+
+    <!-- 採点ボタン（演習中のみ表示） -->
+    <div id="gradeActionArea" class="mt-8">
+      <button id="gradeBtn" type="button" class="w-full py-4 px-6 rounded-2xl bg-navy-700 hover:bg-navy-800 active:scale-[0.99] text-white text-base font-bold shadow-lg transition flex items-center justify-center gap-2">
+        <span>🔓</span> 採点して裏解答・解説をロック解除する
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 未入力警告モーダル -->
+  <div id="unansweredModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-amber-50 border-b border-amber-200 px-5 py-3.5 flex items-center gap-2">
+        <span class="text-lg">⚠️</span>
+        <h3 class="text-base font-bold text-amber-900">未入力の問題があります</h3>
+      </div>
+      <div class="p-5">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          選択肢または確信度（〇・△・✕）が未選択の問題があります。マーク漏れ防止のため確認してください。
+        </p>
+        <div class="mt-3 p-3 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 max-h-28 overflow-y-auto leading-relaxed">
+          未入力：<span id="unansweredNumbers" class="text-rose-700"></span>
+        </div>
+        <div class="mt-5 flex flex-col gap-2.5">
+          <button id="jumpUnansweredBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-navy-700 hover:bg-navy-800 text-white text-sm font-bold transition">
+            最初の未入力問題へジャンプする
+          </button>
+          <button id="forceGradeBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">
+            未入力のまま採点する
+          </button>
+          <button id="closeModalBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            キャンセル
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    通知メッセージ
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 全50問データ（Phase 1 緊急止血：レッドカード11 + 32午前27 + 31午後12）
+    // =========================================================================
+    const QUESTIONS = [
+      // --- カテゴリ1：redcard（最優先レッドカード：第29回あマ指・11問）---
+      {
+        id: 1, category: 'redcard', source: '29あマ指 問20',
+        text: '神経性下垂体（下垂体後葉）から分泌されるホルモンはどれか。',
+        choices: ['成長ホルモン', '甲状腺刺激ホルモン', 'プロラクチン', 'バソプレシン'],
+        answer: 4,
+        rationale: '神経性下垂体（下垂体後葉）から分泌されるホルモンはバソプレシン（抗利尿ホルモン：ADH）とオキシトシンの2つのみ（産生は視床下部）。',
+        wrongRationale: '1.成長ホルモン、2.甲状腺刺激ホルモン（TSH）、3.プロラクチンはいずれも腺性下垂体（下垂体前葉）から分泌される。',
+        contrast: '下垂体後葉＝「バソプレシン・オキシトシン」の2つだけ。それ以外はすべて前葉と切り分ける。'
+      },
+      {
+        id: 2, category: 'redcard', source: '29あマ指 問26',
+        text: '尿量を増加させる要因はどれか。',
+        choices: ['バソプレシン分泌増加', '血漿浸透圧上昇', 'アルドステロン分泌増加', '血漿浸透圧低下'],
+        answer: 4,
+        rationale: '水分を大量摂取するなどして血漿浸透圧が低下すると、バソプレシン分泌が抑制され、腎集合管での水再吸収が減るため尿量が増加する。',
+        wrongRationale: '1.バソプレシン分泌増加は水再吸収を促進し尿量減少。2.血漿浸透圧上昇はバソプレシン分泌を促し尿量減少。3.アルドステロン分泌増加はNaと水の再吸収を促し尿量減少。',
+        contrast: '血漿浸透圧「低下」→水が多い→バソプレシン↓→尿量「増加」。浸透圧と尿量の矢印は逆向き。'
+      },
+      {
+        id: 3, category: 'redcard', source: '29あマ指 問29',
+        text: '骨格筋の赤筋線維（遅筋・Ⅰ型）の特徴として正しいのはどれか。',
+        choices: ['ミオグロビンが多い', '収縮速度が速い', '疲労しやすい', '解糖系酵素が豊富である'],
+        answer: 1,
+        rationale: '赤筋（遅筋・Ⅰ型）は酸素を蓄えるミオグロビンやミトコンドリアが豊富で赤く見え、有酸素代謝で持久力に優れる。',
+        wrongRationale: '2.収縮速度が速い、3.疲労しやすい、4.解糖系酵素（嫌気的代謝）が豊富はいずれも白筋（速筋・Ⅱb型）の特徴。',
+        contrast: '赤筋＝赤い（ミオグロビン多）・持久力・疲労しにくい／白筋＝速い・瞬発力・疲労しやすい・解糖系。'
+      },
+      {
+        id: 4, category: 'redcard', source: '29あマ指 問30',
+        text: '錐体路（皮質脊髄路）の起始部位はどれか。',
+        choices: ['大脳皮質運動野', '線条体', '黒質', '赤核'],
+        answer: 1,
+        rationale: '錐体路（皮質脊髄路）は大脳皮質一次運動野（中心前回）の巨大錐体細胞から起始し、内包後脚・大脳脚・延髄錐体（錐体交叉）を経て脊髄前角へ至る随意運動路。',
+        wrongRationale: '2.線条体（大脳基底核）、3.黒質（中脳）、4.赤核（中脳）はいずれも錐体外路系に関与する神経核。',
+        contrast: '錐体路＝「大脳皮質運動野→内包→延髄錐体→脊髄前角」。基底核・赤核・黒質・小脳はすべて錐体外路。'
+      },
+      {
+        id: 5, category: 'redcard', source: '29あマ指 問37',
+        text: '月経異常について正しいのはどれか。',
+        choices: [
+          '希発月経は月経周期が24日以内である',
+          '頻発月経は月経周期が39日以上である',
+          '過多月経は月経周期が短縮した状態である',
+          '子宮頸癌は月経困難症の原因となる'
+        ],
+        answer: 4,
+        rationale: '器質性（続発性）月経困難症の原因として、子宮内膜症・子宮筋腫・子宮腺筋症・子宮頸癌などの骨盤内器質疾患が挙げられる。',
+        wrongRationale: '1.希発月経は周期39日以上（長すぎる）。2.頻発月経は周期24日以内（短すぎる）。3.過多月経は「経血量の異常増加（140mL以上）」であり周期短縮ではない。',
+        contrast: '「周期の異常＝頻発（24日以内）／希発（39日以上）」、「経血量の異常＝過多／過少」を完全分離する。'
+      },
+      {
+        id: 6, category: 'redcard', source: '29あマ指 問42',
+        text: '腹部症状について正しいのはどれか。',
+        choices: [
+          '便秘は嘔吐の原因にならない',
+          '虫垂炎の圧痛点は左下腹部にある',
+          '心筋梗塞は腹痛の原因となる',
+          '吐血は鮮紅色で泡沫を混じる'
+        ],
+        answer: 3,
+        rationale: '心筋梗塞（特に下壁梗塞）では放散痛・関連痛として心窩部痛（上腹部痛）を呈することがあり、腹痛の原因疾患となる。',
+        wrongRationale: '1.高度の便秘や腸閉塞（イレウス）は悪心・嘔吐の原因となる。2.虫垂炎の圧痛点（マックバーネー点・ランツ点）は右下腹部。4.鮮紅色で泡沫を混じるのは喀血（吐血は暗赤色〜コーヒー残渣様）。',
+        contrast: '胸腹部疾患の関連痛「心筋梗塞→心窩部痛・左肩痛」。吐血（消化管・酸性・コーヒー残渣）vs 喀血（気道・アルカリ性・鮮紅泡沫）。'
+      },
+      {
+        id: 7, category: 'redcard', source: '29あマ指 問47',
+        text: '関節リウマチの診断において特異度が最も高い検査はどれか。',
+        choices: ['CRP', '赤血球沈降速度（赤沈）', '抗核抗体', '抗CCP抗体'],
+        answer: 4,
+        rationale: '抗CCP抗体（抗環状シトルリン化ペプチド抗体）は関節リウマチ（RA）に対する特異度が95%以上と極めて高く、早期診断・骨破壊予後予測に最重要。',
+        wrongRationale: '1.CRPおよび2.赤沈はあらゆる炎症で上昇する非特異的炎症反応マーカー。3.抗核抗体はSLEなど膠原病全般で陽性。',
+        contrast: '「炎症の活動性（非特異）＝CRP・赤沈」「RAの特異的診断＝抗CCP抗体（RFより特異度が高い）」。'
+      },
+      {
+        id: 8, category: 'redcard', source: '29あマ指 問49',
+        text: '骨肉腫について正しいのはどれか。',
+        choices: [
+          '中高年の体幹骨に好発する',
+          '肺転移はまれである',
+          '治療は手術単独で行われる',
+          '5年生存率は60%以上である'
+        ],
+        answer: 4,
+        rationale: '骨肉腫は化学療法（術前・術後）と患肢温存手術の併用により治療成績が大きく向上し、現在5年生存率は60%以上（約60〜70%）に達している。',
+        wrongRationale: '1.10〜20歳代の若年者の長管骨骨幹端部（膝周囲：大腿骨遠位・脛骨近位）に好発。2.早期から血行性に肺転移を起こしやすい。3.手術単独ではなく化学療法と手術の併用が必須。',
+        contrast: '骨肉腫の4点セット「若年者・膝周囲・肺転移多い・化学療法＋手術で5生率60%以上」。'
+      },
+      {
+        id: 9, category: 'redcard', source: '29あマ指 問52',
+        text: '脳塞栓（心原性脳塞栓症）の特徴として最も適切なのはどれか。',
+        choices: [
+          '階段状に症状が進行する',
+          '発症時に激しい頭痛が必発である',
+          '心房細動を合併することが多い',
+          '夜間睡眠中に緩徐に発症することが多い'
+        ],
+        answer: 3,
+        rationale: '心原性脳塞栓症は心房細動により左心耳などに形成された血栓が脳動脈へ飛んで詰まるため、心房細動の合併が最大のリスク・特徴である。',
+        wrongRationale: '1.階段状進行は多発性脳梗塞・血管性認知症。2.突然の激しい頭痛（バットで殴られたような頭痛）はくも膜下出血。4.夜間睡眠中の緩徐発症はアテローム血栓性脳梗塞。',
+        contrast: '「脳塞栓＝心房細動・日中活動時に突発完成」「脳血栓＝動脈硬化・夜間安静時に緩徐」「くも膜下出血＝激しい頭痛・髄膜刺激症状」。'
+      },
+      {
+        id: 10, category: 'redcard', source: '29あマ指 問57',
+        text: '皮膚の発疹で、直径10〜20mm以上の限局性の充実性隆起を示すのはどれか。',
+        choices: ['丘疹', '結節', '紅斑', '膨疹'],
+        answer: 2,
+        rationale: '結節は直径10〜20mm以上（1〜2cm以上）の硬く充実性の皮膚隆起で、真皮〜皮下組織に及ぶ。',
+        wrongRationale: '1.丘疹は直径10mm（1cm）未満の小さな限局性隆起。3.紅斑は隆起のない平坦な発赤（圧迫で褪色）。4.膨疹は真皮上層の一過性浮腫（蕁麻疹など、短時間で消退）。',
+        contrast: 'サイズ境界を明確に区別：「10mm未満＝丘疹」「10〜20mm以上＝結節」「さらに大きい＝腫瘤」。'
+      },
+      {
+        id: 11, category: 'redcard', source: '29あマ指 問65',
+        text: 'バーセル・インデックス（Barthel Index）の評価項目に含まれるのはどれか。',
+        choices: ['問題解決', '入浴', '社会的交流', '記憶'],
+        answer: 2,
+        rationale: 'バーセル・インデックス（BI）は食事・移乗・整容・トイレ動作・入浴・移動・階段昇降・更衣・排便コントロール・排尿コントロールの10項目（運動ADLのみ・100点満点）で構成される。',
+        wrongRationale: '1.問題解決、3.社会的交流、4.記憶はいずれもFIM（機能的自立度評価表）の認知項目（5項目）に含まれるもので、BIにはない。',
+        contrast: '「BI＝運動10項目のみ（100点満点）」「FIM＝運動13項目＋認知5項目＝計18項目（126点満点）」。'
+      },
+
+      // --- カテゴリ2：am32（第32回午前 〇誤答：27問）---
+      {
+        id: 12, category: 'am32', source: '32午前 問9',
+        text: 'ある要因への曝露群と非曝露群の罹患率の差を評価する疫学指標はどれか。',
+        choices: ['寄与危険度', 'オッズ比', '有病率', '相対危険度'],
+        answer: 1,
+        rationale: '曝露群の罹患率から非曝露群の罹患率を引いた「差」を評価するのは寄与危険度（曝露による発病の上乗せ分）。',
+        wrongRationale: '2.オッズ比は症例対照研究で相対危険度の近似値として算出。3.有病率はある一時点での有病者の割合。4.相対危険度は罹患率の「比（割り算）」。',
+        contrast: '「差＝寄与危険度」「比＝相対危険度（コホート研究）」「症例対照研究＝オッズ比」。'
+      },
+      {
+        id: 13, category: 'am32', source: '32午前 問10',
+        text: '持続可能な開発目標（SDGs）の17のゴールに含まれるのはどれか。',
+        choices: ['再生医療の促進', 'ジェンダー平等', '救急医療の充実', '少子高齢化対策'],
+        answer: 2,
+        rationale: 'SDGs（2015年国連採択、2030年目標）のゴール5は「ジェンダー平等を実現しよう」。',
+        wrongRationale: '1.再生医療、3.救急医療、4.少子高齢化対策は17のゴール名には含まれない（保健関連はゴール3「すべての人に健康と福祉を」）。',
+        contrast: 'SDGsは貧困・飢餓・健康福祉・教育・ジェンダー・水・エネルギー等の世界的普遍課題が対象。'
+      },
+      {
+        id: 14, category: 'am32', source: '32午前 問13',
+        text: 'あはき法に規定される申請・届出と、その期限の組合せで正しいのはどれか。',
+        choices: [
+          '国家試験合格時の免許申請 — 30日以内',
+          '氏名変更時の免許証再交付申請 — 10日以内',
+          '届出区域外での業務開始時の届出 — 10日以内',
+          '免許取消時の免許証返納 — 5日以内'
+        ],
+        answer: 4,
+        rationale: '免許取消処分を受けた場合の免許証返納は「5日以内」。',
+        wrongRationale: '1.免許申請に期限規定はない。2.氏名変更（名簿訂正・書換え交付）は「30日以内」（再交付は毀損・亡失時）。3.届出区域外での滞在施術は「あらかじめ」届出が必要。',
+        contrast: 'あはき法3大期限「5日＝免許取消返納」「10日＝開設・変更・休廃止・出張開始」「30日＝名簿訂正・死亡失踪抹消」。'
+      },
+      {
+        id: 15, category: 'am32', source: '32午前 問23',
+        text: '味覚について正しいのはどれか。',
+        choices: [
+          '糸状乳頭には味蕾がある。',
+          '舌の後1/3の味覚は舌下神経が伝える。',
+          '舌の前2/3の味覚は舌咽神経が伝える。',
+          '孤束核で中継される。'
+        ],
+        answer: 4,
+        rationale: '舌前2/3（顔面神経）、舌後1/3（舌咽神経）、喉頭蓋付近（迷走神経）からの味覚求心路は、すべて延髄の孤束核で中継される。',
+        wrongRationale: '1.糸状乳頭は機械刺激受容のみで味蕾がない。2.舌後1/3の味覚は舌咽神経（舌下神経は舌の運動のみ）。3.舌前2/3の味覚は顔面神経（鼓索神経）。',
+        contrast: '舌の神経支配「前2/3：一般感覚＝三叉・味覚＝顔面」「後1/3：両方とも舌咽」「運動＝舌下」「味覚中継＝孤束核」。'
+      },
+      {
+        id: 16, category: 'am32', source: '32午前 問29',
+        text: '副交感神経活動に対する応答で正しいのはどれか。',
+        choices: ['発汗の促進', '気管支筋の弛緩', '心収縮力の増加', '直腸平滑筋の収縮'],
+        answer: 4,
+        rationale: '副交感神経（骨盤神経）は排便・排尿を促進するため、直腸平滑筋（および膀胱排尿筋）を収縮させる。',
+        wrongRationale: '1.発汗促進（交感神経・コリン作動性節後線維）、2.気管支筋弛緩（交感β2）、3.心収縮力増加（交感β1）はすべて交感神経の作用。',
+        contrast: '発汗はアセチルコリン作動性だが「交感神経単独支配」。副交感神経と混同する定番トラップに注意。'
+      },
+      {
+        id: 17, category: 'am32', source: '32午前 問32',
+        text: '視床の外側膝状体で中継される感覚はどれか。',
+        choices: ['嗅覚', '視覚', '味覚', '聴覚'],
+        answer: 2,
+        rationale: '視床の外側膝状体は「視覚」の中継核（網膜→視神経→視交叉→視索→外側膝状体→一次視覚野）。',
+        wrongRationale: '1.嗅覚は視床を通らない唯一の感覚。3.味覚はVPM核（後内側腹側核）。4.聴覚は「内側膝状体」。',
+        contrast: '「外（がい）＝目（視覚）」「内（ない）＝耳（聴覚：内耳とセットで覚える）」。'
+      },
+      {
+        id: 18, category: 'am32', source: '32午前 問33',
+        text: '細胞老化で誤っているのはどれか。',
+        choices: ['DNA修復機能の低下', '分裂能力の亢進', '蛋白質合成の低下', '異常蛋白質の蓄積'],
+        answer: 2,
+        rationale: '老化細胞ではテロメア短縮などにより分裂能力は低下・停止する。「分裂能力の亢進」は誤り（がん細胞の特徴）。',
+        wrongRationale: '1.DNA修復機能低下、3.蛋白質合成低下、4.異常蛋白質（リポフスチン等）の蓄積はいずれも細胞老化の正しい特徴。',
+        contrast: '「誤っているのはどれか」の否定形読み落とし注意。老化＝機能・分裂の低下、がん＝無限分裂亢進。'
+      },
+      {
+        id: 19, category: 'am32', source: '32午前 問35',
+        text: '疾患と沈着物の組合せで正しいのはどれか。',
+        choices: [
+          '痛風 — シュウ酸',
+          '黄疸 — ヘモジデリン',
+          '関節リウマチ — アミロイド',
+          '粥状動脈硬化症 — グリコーゲン'
+        ],
+        answer: 3,
+        rationale: '関節リウマチなどの慢性炎症性疾患では、二次性（AA型）アミロイドが諸臓器に沈着する（続発性アミロイドーシス）。',
+        wrongRationale: '1.痛風＝尿酸ナトリウム結晶（シュウ酸は尿路結石）。2.黄疸＝ビリルビン（ヘモジデリンは血鉄症・うっ血）。4.粥状動脈硬化症＝コレステロール（脂質）。',
+        contrast: '沈着物4点セット「痛風＝尿酸」「黄疸＝ビリルビン」「RA＝アミロイド」「粥状硬化＝コレステロール」。'
+      },
+      {
+        id: 20, category: 'am32', source: '32午前 問37',
+        text: 'Th1細胞が最も関与するアレルギーはどれか。',
+        choices: ['Ⅰ型', 'Ⅱ型', 'Ⅲ型', 'Ⅳ型'],
+        answer: 4,
+        rationale: 'Ⅳ型アレルギー（遅延型・細胞性免疫：ツベルクリン反応、接触皮膚炎など）は感作T細胞（Th1細胞・キラーT細胞）とマクロファージが関与する。',
+        wrongRationale: '1.Ⅰ型（IgE・肥満細胞・Th2）、2.Ⅱ型（IgG/IgM・細胞傷害型）、3.Ⅲ型（免疫複合体型・IgG/IgM・補体）。',
+        contrast: '「Ⅰ〜Ⅲ型＝抗体（液性免疫）」「Ⅳ型のみ＝T細胞（細胞性免疫・Th1）」。'
+      },
+      {
+        id: 21, category: 'am32', source: '32午前 問40',
+        text: '2型糖尿病患者の食事療法において、1日あたりの適正なエネルギー摂取量の算出に必要なのはどれか。',
+        choices: ['体温', '腹囲', '目標体重', '体表面積'],
+        answer: 3,
+        rationale: '適正エネルギー摂取量（kcal）＝「目標体重（kg）×身体活動量（25〜35 kcal/kg）」で算出する（旧基準の標準体重から目標体重へ改訂）。',
+        wrongRationale: '1.体温、2.腹囲（メタボリックシンドローム診断基準）、4.体表面積はエネルギー算出式に用いない。',
+        contrast: '糖尿病のエネルギー算出＝「目標体重 × 身体活動量」。メタボの腹囲（男85cm・女90cm）と混同しない。'
+      },
+      {
+        id: 22, category: 'am32', source: '32午前 問41',
+        text: '大動脈弁の音がよく聴取されるのはどれか。',
+        choices: ['第2肋間胸骨右縁', '第2肋間胸骨左縁', '第3肋間胸骨左縁', '第4肋間胸骨左縁'],
+        answer: 1,
+        rationale: '大動脈弁聴診領域は「第2肋間胸骨右縁」。',
+        wrongRationale: '2.第2肋間胸骨左縁＝肺動脈弁領域。3.第3肋間胸骨左縁＝エルブ領域（大動脈弁逆流雑音など）。4.第4（〜5）肋間胸骨左縁＝三尖弁領域。',
+        contrast: '心音聴診4部位「2右＝大動脈、2左＝肺動脈、4〜5左＝三尖、5左鎖骨中線（心尖）＝僧帽」。'
+      },
+      {
+        id: 23, category: 'am32', source: '32午前 問43',
+        text: '放射線被曝を伴わない検査はどれか。',
+        choices: ['PET検査', 'CT検査', 'MRI検査', 'シンチグラフィ検査'],
+        answer: 3,
+        rationale: 'MRI検査は強力な磁場と電磁波（ラジオ波）を用いるため放射線被曝がない（超音波検査・内視鏡検査も同様）。',
+        wrongRationale: '1.PET検査および4.シンチグラフィ検査は放射性同位元素を投与する核医学検査で内部被曝がある。2.CT検査はX線被曝がある。',
+        contrast: '被曝なし＝「MRI・エコー」／被曝あり＝「X線・CT・PET・シンチグラフィ」。'
+      },
+      {
+        id: 24, category: 'am32', source: '32午前 問44',
+        text: '縦隔腫瘍でみられるのはどれか。',
+        choices: ['眼振', 'ベル現象', '眼球突出', 'ホルネル症候群'],
+        answer: 4,
+        rationale: '縦隔腫瘍や肺尖部癌（パンコースト腫瘍）が頸部交感神経幹・星状神経節を圧迫すると、ホルネル症候群（縮瞳・眼瞼下垂・眼球陥凹・顔面無汗）が生じる。',
+        wrongRationale: '1.眼振は内耳・小脳・脳幹障害。2.ベル現象は末梢性顔面神経麻痺での閉眼時眼球上転。3.眼球突出はバセドウ病。',
+        contrast: '縦隔・肺尖部腫瘍の2大神経圧迫症候＝「ホルネル症候群（交感神経）」「嗄声（反回神経）」。'
+      },
+      {
+        id: 25, category: 'am32', source: '32午前 問46',
+        text: '成人で1日の尿量が100mL以下の状態を示すのはどれか。',
+        choices: ['尿閉', '稀尿', '乏尿', '無尿'],
+        answer: 4,
+        rationale: '成人で1日尿量が100mL以下を「無尿」という。',
+        wrongRationale: '1.尿閉は膀胱に尿があるのに排尿できない状態。2.稀尿は排尿回数が極端に少ないこと。3.乏尿は1日尿量「400mL以下」。',
+        contrast: '尿量基準3点セット「多尿＝2,500〜3,000mL以上」「乏尿＝400mL以下」「無尿＝100mL以下」。'
+      },
+      {
+        id: 26, category: 'am32', source: '32午前 問47',
+        text: '股関節の屈曲拘縮を確認する徒手検査法はどれか。',
+        choices: ['トーマステスト', 'ボンネットテスト', 'パトリックテスト', 'マクマレーテスト'],
+        answer: 1,
+        rationale: 'トーマステストは仰臥位で健側股関節を最大屈曲させた際、患側大腿がベッドから浮き上がることで股関節屈曲拘縮（腸腰筋短縮）を確認する。',
+        wrongRationale: '2.ボンネットテストは梨状筋症候群（坐骨神経痛誘発）。3.パトリックテストは股関節症・仙腸関節障害。4.マクマレーテストは膝半月板損傷。',
+        contrast: '股関節徒手検査3大区別「屈曲拘縮＝トーマス」「梨状筋＝ボンネット」「関節症・仙腸関節＝パトリック」。'
+      },
+      {
+        id: 27, category: 'am32', source: '32午前 問48',
+        text: '疾患と症状の組合せで正しいのはどれか。',
+        choices: [
+          '溶血性貧血 — ばち指',
+          '鉄欠乏性貧血 — スプーン状爪',
+          '巨赤芽球性貧血 — 黄疸',
+          '再生不良性貧血 — ハンター舌炎'
+        ],
+        answer: 2,
+        rationale: '鉄欠乏性貧血ではスプーン状爪（匙状爪）、口角炎、舌炎、嚥下障害（プランマー・ビンソン症候群）が特徴的。',
+        wrongRationale: '1.溶血性貧血＝黄疸・脾腫・胆石（ばち指は慢性低酸素血症・肺癌等）。3.巨赤芽球性貧血＝ハンター舌炎・亜急性連合性脊髄変性症。4.再生不良性貧血＝汎血球減少（出血・易感染・貧血）。',
+        contrast: '貧血症状の1対1対応「鉄欠乏＝スプーン状爪」「巨赤芽球性＝ハンター舌炎」「溶血性＝黄疸・脾腫」。'
+      },
+      {
+        id: 28, category: 'am32', source: '32午前 問49',
+        text: '介護保険施設でノロウイルス感染症が発生した。感染を拡大させないための対応として適切なのはどれか。',
+        choices: [
+          '感染者の居室は次亜塩素酸ナトリウムで清拭する。',
+          '感染者の吐物は乾燥してから処理する。',
+          '感染者が使用したリネンは60℃の加熱処理を行う。',
+          '感染者が使用した食器はアルコールで消毒する。'
+        ],
+        answer: 1,
+        rationale: 'ノロウイルスはノンエンベロープウイルスでアルコール抵抗性のため、環境消毒には次亜塩素酸ナトリウム（塩素系漂白剤）を用いる。',
+        wrongRationale: '2.吐物が乾燥するとウイルスが空気中に舞い上がり集団感染を起こすため、乾燥前に速やかに処理する。3.加熱消毒は85〜90℃で90秒以上が必要（60℃は不活化不可）。4.アルコール消毒は無効。',
+        contrast: 'ノロ対策の3鉄則「次亜塩素酸ナトリウム」「85〜90℃・90秒以上」「吐物の乾燥厳禁」。'
+      },
+      {
+        id: 29, category: 'am32', source: '32午前 問50',
+        text: 'アルツハイマー病で正しいのはどれか。',
+        choices: [
+          'ラクナ梗塞の多発により発症する。',
+          'アミロイドβ蛋白質が蓄積する。',
+          '初期には記銘力障害はみられない。',
+          'MRI検査では前頭葉の萎縮が特徴的である。'
+        ],
+        answer: 2,
+        rationale: 'アルツハイマー病では大脳皮質にアミロイドβ蛋白質（老人斑）とタウ蛋白質（神経原線維変化）が蓄積し神経細胞が脱落する。',
+        wrongRationale: '1.ラクナ梗塞多発は血管性認知症。3.初期から近時記憶障害（記銘力障害）が必発。4.MRIでは海馬・側頭葉内側部の萎縮が特徴（前頭葉萎縮は前頭側頭型認知症）。',
+        contrast: '4大認知症「アルツハイマー＝アミロイドβ・海馬」「血管性＝ラクナ・階段状」「レビー＝幻視」「前頭側頭型＝前頭葉・人格変化」。'
+      },
+      {
+        id: 30, category: 'am32', source: '32午前 問51',
+        text: 'ギラン・バレー症候群について正しいのはどれか。',
+        choices: [
+          '中年女性に多い。',
+          '遺伝性疾患である。',
+          '骨格筋に病因がある。',
+          '先行感染を認めることが多い。'
+        ],
+        answer: 4,
+        rationale: 'ギラン・バレー症候群は発症1〜3週間前に上気道感染や胃腸炎（カンピロバクターなど）の先行感染を認めることが多い自己免疫性末梢神経障害。',
+        wrongRationale: '1.男女差は小さくやや男性優位。2.非遺伝性（自己免疫性）。3.病因は骨格筋ではなく末梢神経の髄鞘（急性脱髄性多発ニューロパチー）。',
+        contrast: 'ギラン・バレー3点セット「先行感染→下肢から上行性の弛緩性麻痺→髄液蛋白細胞解離」。'
+      },
+      {
+        id: 31, category: 'am32', source: '32午前 問54',
+        text: '気管支拡張症について正しいのはどれか。',
+        choices: [
+          '気道の変化は不可逆性である。',
+          '小児喘息の既往をもつことが多い。',
+          '喀血をきたすことはない。',
+          '治療は抗菌薬を短期投与する。'
+        ],
+        answer: 1,
+        rationale: '気管支拡張症は気管支壁の破壊により気道が「不可逆的」に拡張する慢性呼吸器疾患。',
+        wrongRationale: '2.小児期の肺炎・百日咳・慢性副鼻腔炎（副鼻腔気管支症候群）の既往が多い。3.拡張部の気管支動脈破綻により血痰・喀血をきたしやすい。4.マクロライド系抗菌薬の「少量長期投与」を行う。',
+        contrast: '気管支拡張症4点セット「不可逆的拡張・大量膿性痰（3層分離）・喀血あり・マクロライド少量長期」。'
+      },
+      {
+        id: 32, category: 'am32', source: '32午前 問56',
+        text: '鉄欠乏性貧血について正しいのはどれか。',
+        choices: [
+          '大球性貧血である。',
+          '正色素性貧血である。',
+          '総鉄結合能は低下する。',
+          '鉄剤投与によって網状赤血球は増加する。'
+        ],
+        answer: 4,
+        rationale: '鉄剤を投与すると骨髄造血が速やかに回復し、1〜2週間程度で網状赤血球（赤血球の幼若型）が増加する。',
+        wrongRationale: '1.小球性（大球性は巨赤芽球性貧血）。2.低色素性（正色素性ではない）。3.総鉄結合能（TIBC）は鉄を捕まえようとするトランスフェリンが増えるため「上昇」する。',
+        contrast: '鉄欠乏性貧血の絶対軸「小球性低色素性・血清鉄↓・フェリチン↓・TIBC↑・鉄剤で網状赤血球↑」。'
+      },
+      {
+        id: 33, category: 'am32', source: '32午前 問65',
+        text: '胃食道逆流症について正しいのはどれか。',
+        choices: [
+          'るいそう患者に好発する。',
+          '近年減少傾向である。',
+          '一過性下部食道括約筋弛緩が関与する。',
+          '生命予後は不良である。'
+        ],
+        answer: 3,
+        rationale: '胃食道逆流症（GERD）の主因は一過性下部食道括約筋弛緩（TLESR）、食道裂孔ヘルニア、腹圧上昇などによる胃酸逆流。',
+        wrongRationale: '1.肥満・妊娠・亀背患者に好発（るいそうは誤り）。2.食生活欧米化・ピロリ菌感染率低下により近年「増加傾向」。4.生命予後は良好。',
+        contrast: 'GERD＝「肥満・増加傾向・TLESR・PPI第一選択・バレット食道」。'
+      },
+      {
+        id: 34, category: 'am32', source: '32午前 問73',
+        text: '上肢のブルンストロームステージで「十分な共同運動が出現し、関節運動を伴う屈筋共同運動が出現する」のはどれか。',
+        choices: ['ステージⅠ', 'ステージⅡ', 'ステージⅢ', 'ステージⅣ'],
+        answer: 3,
+        rationale: 'ステージⅢは痙縮が最も強く、随意的な共同運動が十分に出現し関節運動を伴う段階。',
+        wrongRationale: '1.ステージⅠ＝弛緩性麻痺・随意運動なし。2.ステージⅡ＝痙縮出現・わずかな共同運動開始。4.ステージⅣ＝共同運動から「分離した運動」が出現開始。',
+        contrast: 'ブルンストローム6段階「Ⅰ弛緩→Ⅱ開始→Ⅲ共同運動最大→Ⅳ分離開始→Ⅴ分離進行→Ⅵほぼ正常」。'
+      },
+      {
+        id: 35, category: 'am32', source: '32午前 問83',
+        text: '【症例】「3歳の女児。滑り台から落ちて右手をつき、右肘過伸展を強いられ受傷。近医を受診、右肘部変形があり、肘部前面の皮下出血と示指・中指のしびれが認められた。」\n最も考えられる診断はどれか。',
+        choices: ['上腕骨外科頸骨折', '上腕骨骨幹部骨折', '上腕骨顆上骨折', '上腕骨外顆骨折'],
+        answer: 3,
+        rationale: '小児が肘過伸展で手をついて転落・受傷し、肘変形・前面皮下出血・正中神経（前骨間神経）障害を伴うのは小児骨折の代表である上腕骨顆上骨折（伸展型）。',
+        wrongRationale: '1.外科頸骨折は高齢者の転倒。2.骨幹部骨折は橈骨神経麻痺。4.外顆骨折は偽関節→外反肘→遅発性尺骨神経麻痺の原因。',
+        contrast: '小児の肘骨折2大鑑別「顆上骨折＝過伸展転落・早期正中神経/フォルクマン拘縮」「外顆骨折＝後年の外反肘・遅発性尺骨神経麻痺」。'
+      },
+      {
+        id: 36, category: 'am32', source: '32午前 問84',
+        text: '【症例】「3歳の女児。滑り台から落ちて右手をつき、右肘過伸展を強いられ受傷。近医を受診、右肘部変形があり、肘部前面の皮下出血と示指・中指のしびれが認められた。」\n最も考えられる障害神経はどれか。',
+        choices: ['腋窩神経', '正中神経', '筋皮神経', '尺骨神経'],
+        answer: 2,
+        rationale: '「示指・中指のしびれ」は正中神経の感覚支配領域（母指〜環指橈側半）。上腕骨顆上骨折の早期合併症として正中神経（前骨間神経）損傷が重要。',
+        wrongRationale: '1.腋窩神経は肩外側。3.筋皮神経は前腕外側。4.尺骨神経は「小指・環指尺側半」。',
+        contrast: '手の感覚支配の絶対軸「母指・示指・中指＝正中神経」「小指＝尺骨神経」「手背橈側＝橈骨神経」。'
+      },
+      {
+        id: 37, category: 'am32', source: '32午前 問88',
+        text: '【症例】「45歳の男性。長時間の座位により右下肢痛が生じるようになったため整形外科を受診し、腰椎椎間板ヘルニアと診断された。右の片脚立ちで踵の挙上ができなかった。」\n早期に手術治療を要する病態はどれか。',
+        choices: ['尿閉', '下腿後面のしびれ', '夜間のこむら返り', 'アキレス腱反射消失'],
+        answer: 1,
+        rationale: '尿閉（膀胱直腸障害＝馬尾症候群）は放置すると不可逆的な神経障害を残すため、緊急・早期手術の絶対適応となる。',
+        wrongRationale: '2.しびれ、3.こむら返り、4.アキレス腱反射消失のみではまず保存療法が原則（進行性の重度筋力低下や膀胱直腸障害が手術適応）。',
+        contrast: '腰椎疾患のレッドフラッグ＝「膀胱直腸障害（尿閉・失禁）＝即手術」。'
+      },
+      {
+        id: 38, category: 'am32', source: '32午前 問89',
+        text: '【症例】「18歳の男性。背が高く痩せている。突然、右胸の痛みと息切れを感じた。」\n最初に行う検査はどれか。',
+        choices: ['血液生化学検査', '呼吸機能検査', '胸部単純エックス線検査', '胸部単純CT検査'],
+        answer: 3,
+        rationale: '若年痩身男性の突然の胸痛・呼吸困難＝自然気胸。最初に行うべき基本的・迅速なスクリーニング画像検査は胸部単純エックス線検査（肺虚脱の確認）。',
+        wrongRationale: '1.血液生化学は気胸診断不可。2.呼吸機能検査は胸腔内圧上昇で気胸を悪化させるため不適。4.胸部CTはX線後にブラの精査等で必要に応じ行うが、最初の検査ではない。',
+        contrast: '「最初に行う検査」は原則として侵襲・コスト・時間が最小のスクリーニング（気胸→胸部単純X線、若年乳癌→超音波）。'
+      },
+
+      // --- カテゴリ3：pm31（第31回午後 理論・概論 〇誤答：12問）---
+      {
+        id: 39, category: 'pm31', source: '31午後 問91',
+        text: '五行色体における五臓と五労の組合せで誤っているのはどれか。',
+        choices: ['肝 — 久視', '脾 — 久坐', '肺 — 久臥', '腎 — 久立'],
+        answer: 1,
+        rationale: '五労は「久視傷血（心）・久臥傷気（肺）・久坐傷肉（脾）・久立傷骨（腎）・久行傷筋（肝）」。「肝—久視」は誤り（肝は久行、久視は心）。',
+        wrongRationale: '2（脾—久坐）、3（肺—久臥）、4（腎—久立）はいずれも正しい組合せ。',
+        contrast: '肝は目に開竅するため「肝＝視」と反射的に引っかかりやすい。「久視は血を傷る（心）、久行は筋を傷る（肝）」と五体経由で覚える。'
+      },
+      {
+        id: 40, category: 'pm31', source: '31午後 問93',
+        text: '三焦を通って臓腑の気になるのはどれか。',
+        choices: ['宗気', '衛気', '営気', '原気'],
+        answer: 4,
+        rationale: '原気（元気）は腎の精から化生され、三焦を通り全身の臓腑・経絡に分布して「臓腑の気」となる。',
+        wrongRationale: '1.宗気は胸中に集まり呼吸・心拍を推動。2.衛気は脈外を巡り体表防御・温煦・汗孔開閉。3.営気は脈中を巡り血液生成・全身栄養。',
+        contrast: '「宗気＝胸中（肺・心）」「原気＝腎→三焦→臓腑」のルートを完全に分離する。'
+      },
+      {
+        id: 41, category: 'pm31', source: '31午後 問97',
+        text: '経脈病証で、喉に症状があり、外側前腕皮神経の支配領域に痛みがあるのはどれか。',
+        choices: ['手の少陰経', '手の少陽経', '手の陽明経', '手の太陽経'],
+        answer: 3,
+        rationale: '外側前腕皮神経（筋皮神経の終枝）は前腕前外側（橈側）を支配。喉の症状（喉痺）と前腕橈側痛を呈するのは手の陽明大腸経。',
+        wrongRationale: '1.手の少陰心経は前腕尺側（内側前腕皮神経）。2.手の少陽三焦経は前腕後面中央（後前腕皮神経）。4.手の太陽小腸経は前腕後尺側。',
+        contrast: '前腕の皮神経と経脈流注「橈側＝肺・大腸（外側前腕皮神経）」「後面中央＝三焦（後前腕皮神経）」「尺側＝心・小腸（内側前腕皮神経）」。'
+      },
+      {
+        id: 42, category: 'pm31', source: '31午後 問98',
+        text: '六淫で生風を特徴とするのはどれか。',
+        choices: ['風邪', '暑邪', '燥邪', '火邪'],
+        answer: 4,
+        rationale: '火邪（熱邪）は「熱極生風（高熱で肝風内動＝痙攣・振戦・角弓反張を起こす）」と「動血（出血）」が特徴。',
+        wrongRationale: '1.風邪はそれ自体が風（軽揚開泄・善行数変・動揺）。2.暑邪は炎熱・昇散・挟湿。3.燥邪は乾燥・傷肺。',
+        contrast: '「風」の字を見て反射的に風邪を選んだミス。「風邪＝動揺」「火邪＝生風・動血」。'
+      },
+      {
+        id: 43, category: 'pm31', source: '31午後 問104',
+        text: '次の文で示す症例の腹診所見はどれか。\n「44歳の女性。主訴は頭痛。半年前に転職し、上司との人間関係がうまくいかず気が滅入る。頭部に刺すような痛みがあり、顔のシミが目立つようになってきた。」',
+        choices: ['腹裏拘急', '心下痞鞭', '小腹不仁', '少腹急結'],
+        answer: 4,
+        rationale: 'ストレス（気滞）に加え「刺すような痛み（刺痛）」「顔のシミ（色素沈着）」は瘀血のサイン。瘀血の腹診所見は「少腹急結」（左下腹部の抵抗・圧痛）。',
+        wrongRationale: '1.腹裏拘急は腹直筋の緊張（虚証）。2.心下痞鞭は心窩部のつかえ・硬結（痰飲・脾胃不和）。3.小腹不仁は下腹部の軟弱・知覚鈍麻（腎虚）。',
+        contrast: '「少腹急結（瘀血：硬く圧痛）」と「小腹不仁（腎虚：力がなく軟弱）」の取り違えに注意。'
+      },
+      {
+        id: 44, category: 'pm31', source: '31午後 問106',
+        text: '次の文で示す病証の病理で正しいのはどれか。\n「48歳の男性。3か月前に新型コロナウイルス感染症で30日間入院した。退院後も乾いた咳嗽が続き、粘稠性で黄色の痰が少量出る。また手足がほてり、頬が紅い。」',
+        choices: ['肺気の不足', '風寒の侵襲', '陰液の損傷', '痰湿の停留'],
+        answer: 3,
+        rationale: '感染症後の「乾いた咳嗽」「粘稠少量の黄痰」「手足のほてり（五心煩熱）」「頬が紅い（顴紅）」は肺陰虚（陰液の損傷）の典型。',
+        wrongRationale: '1.肺気不足は無力な咳・息切れ・自汗。2.風寒侵襲は悪寒・無汗・水様性白痰。4.痰湿停留は「多量の白痰」・胸悶・悪心。',
+        contrast: '「痰が出たから痰湿」と短絡しない。「少量・粘稠・乾咳・五心煩熱＝陰虚」「多量・白く切れやすい＝痰湿」。'
+      },
+      {
+        id: 45, category: 'pm31', source: '31午後 問166',
+        text: '痛みの識別に関与する中枢内伝導路はどれか。',
+        choices: ['後索路', '新脊髄視床路', '前脊髄視床路', '脊髄網様体路'],
+        answer: 2,
+        rationale: '痛みの「どこが・どのくらい痛いか」という識別的側面（Aδ線維・速い痛み）は、新脊髄視床路（外側脊髄視床路→視床VPL核→一次体性感覚野）を通る。',
+        wrongRationale: '1.後索路は識別性触圧覚・振動覚・位置覚。3.前脊髄視床路は粗大な触圧覚。4.脊髄網様体路は痛みの情動・自律神経・覚醒反応（旧脊髄視床路系）。',
+        contrast: '「触圧の識別＝後索路」「痛みの識別＝新脊髄視床路」。識別の一語だけで後索路に飛びつかない。'
+      },
+      {
+        id: 46, category: 'pm31', source: '31午後 問168',
+        text: '刺鍼により起こる軸索反射について正しいのはどれか。',
+        choices: [
+          '血漿が漏出する。',
+          '内因性オピオイドが関与する。',
+          '単シナプス反射によって生じる。',
+          '広作動域ニューロンが関与する。'
+        ],
+        answer: 1,
+        rationale: 'ポリモーダル受容器（C線維）への刺鍼→軸索側枝への逆行性興奮→終末からサブスタンスP・CGRP放出→細動脈拡張（フレア）と血管透過性亢進による血漿漏出（膨疹）が生じる。',
+        wrongRationale: '2.内因性オピオイドは中枢性の鍼鎮痛・下行性抑制系。3.軸索反射はシナプスを介さない末梢現象（単シナプス反射は伸張反射）。4.広作動域ニューロンは脊髄後角に存在。',
+        contrast: '軸索反射＝「無シナプス・末梢完結・CGRP/SP放出・フレア＆血漿漏出」。'
+      },
+      {
+        id: 47, category: 'pm31', source: '31午後 問169',
+        text: '広汎性侵害抑制調節の特徴について正しいのはどれか。',
+        choices: [
+          'Ⅱ群線維の興奮で作動する。',
+          '効果発現に時間がかかる。',
+          '全身性に効果が出現する。',
+          '下行性ニューロンが脊髄前角細胞を抑制する。'
+        ],
+        answer: 3,
+        rationale: '広汎性侵害抑制調節（DNIC）は身体の任意の部位への侵害刺激により、脳幹を介して「全身性に」脊髄後角の広作動域（WDR）ニューロンを抑制する。',
+        wrongRationale: '1.Ⅱ群線維ではなくⅢ群（Aδ）・Ⅳ群（C）線維の侵害刺激で作動。2.効果発現は速やか。4.抑制するのは脊髄前角ではなく脊髄後角（WDRニューロン）。',
+        contrast: '「ゲートコントロール＝Ⅱ群・分節性・即効」「DNIC＝Ⅲ/Ⅳ群・全身性・即効」「内因性オピオイド＝発現に時間がかかり持続的」。'
+      },
+      {
+        id: 48, category: 'pm31', source: '31午後 問171',
+        text: '艾の製造工程で艾葉から毛茸を剝離するのに用いるのはどれか。',
+        choices: ['裁断機', '石臼', 'けんどん', '唐箕'],
+        answer: 2,
+        rationale: '乾燥させた艾葉を「石臼」で挽いて粉砕することで、葉肉・葉脈から毛茸を剝離する。',
+        wrongRationale: '1.裁断機は乾燥前に細かく切る工程。3.けんどんは篩い分け・粗い不純物除去。4.唐箕は風力で重い夾雑物を飛ばして精製。',
+        contrast: '艾の製造順「乾燥→裁断→石臼（毛茸剝離）→けんどん（篩）→唐箕（風選）」。'
+      },
+      {
+        id: 49, category: 'pm31', source: '31午後 問173',
+        text: '知熱灸について誤っているのはどれか。',
+        choices: [
+          '無痕灸の一つである。',
+          '患者が熱さを感じたら取り除く。',
+          '虚弱者にも適応となる。',
+          '施灸部にⅡ度熱傷が生じる。'
+        ],
+        answer: 4,
+        rationale: '知熱灸は患者が温熱感・熱さを感じた瞬間に取り除く無痕灸であり、水疱を形成するⅡ度熱傷は生じない。',
+        wrongRationale: '1（無痕灸）、2（熱さを感じたら除去）、3（虚弱者にも適応）はいずれも正しい。',
+        contrast: '「知熱灸＝無痕灸＝熱傷なし（あってもⅠ度紅斑程度）」「有痕灸（透熱灸・焦灼灸・打膿灸）＝Ⅱ〜Ⅲ度熱傷」。'
+      },
+      {
+        id: 50, category: 'pm31', source: '31午後 問177',
+        text: '血管に対し収縮性に作用する物質はどれか。',
+        choices: ['NO', 'CGRP', 'アデノシン', 'ノルアドレナリン'],
+        answer: 4,
+        rationale: 'ノルアドレナリンは血管平滑筋のα1受容体に作用して血管を収縮させる。',
+        wrongRationale: '1.NO（一酸化窒素）、2.CGRP、3.アデノシンはいずれも強力な血管拡張物質。',
+        contrast: '「拡張＝NO・CGRP・アデノシン・ヒスタミン・プロスタグランジン」「収縮＝ノルアドレナリン・アンジオテンシンⅡ・バソプレシン・エンドセリン」。'
+      }
+    ];
+
+    // =========================================================================
+    // 2. アプリケーション状態管理 & localStorage
+    // =========================================================================
+    const STORAGE_KEY_REVIEW = 'harikyu35_phase1_review_ids_v1';
+    const STORAGE_KEY_HISTORY = 'harikyu35_phase1_last_history_v1';
+
+    const MODE_LABELS = {
+      all: 'すべて（50問）',
+      redcard: '🔴 レッドカード（11問）',
+      am32: '📘 32回午前 〇誤答（27問）',
+      pm31: '📙 31回午後 理論・概論（12問）',
+      review: '🔁 要復習ストックのみ'
+    };
+
+    const state = {
+      mode: 'all',          // 'all' | 'redcard' | 'am32' | 'pm31' | 'review'
+      isGraded: false,      // 採点済フラグ（falseの間は解説を完全ロック）
+      resultFilter: 'all',  // 'all' | 'circle_miss' | 'review' | 'clear'
+      answers: {},          // { [qId]: { choice: 1..4 | null, conf: 'O'|'T'|'X' | null } }
+      openAccordions: {},   // { [qId]: boolean }
+      reviewStockIds: [],   // localStorageから読み込む要復習ID配列
+      lastStats: null       // 採点結果オブジェクト
+    };
+
+    // localStorage読み込み
+    function loadStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_REVIEW);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            state.reviewStockIds = parsed.filter(id => QUESTIONS.some(q => q.id === id));
+          }
+        }
+      } catch (e) {
+        console.error('localStorage読み込みエラー:', e);
+      }
+      updateReviewTabCount();
+    }
+
+    function saveReviewStock(ids) {
+      state.reviewStockIds = Array.from(new Set(ids)).sort((a, b) => a - b);
+      try {
+        localStorage.setItem(STORAGE_KEY_REVIEW, JSON.stringify(state.reviewStockIds));
+      } catch (e) {
+        console.error('localStorage保存エラー:', e);
+      }
+      updateReviewTabCount();
+    }
+
+    function saveHistory(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(stats));
+      } catch (e) {
+        console.error('履歴保存エラー:', e);
+      }
+    }
+
+    function updateReviewTabCount() {
+      const el = document.getElementById('reviewTabCount');
+      if (el) el.textContent = state.reviewStockIds.length;
+    }
+
+    // 現在のモードに該当する問題リストを取得
+    function getModeQuestions() {
+      if (state.mode === 'all') return QUESTIONS;
+      if (state.mode === 'review') {
+        return QUESTIONS.filter(q => state.reviewStockIds.includes(q.id));
+      }
+      return QUESTIONS.filter(q => q.category === state.mode);
+    }
+
+    // 1問の判定区分を返す（採点後用）
+    function evaluateQuestion(q) {
+      const ans = state.answers[q.id] || { choice: null, conf: null };
+      const isCorrect = ans.choice === q.answer;
+      const conf = ans.conf;
+
+      if (isCorrect && conf === 'O') {
+        return { code: 'clear', label: '◎ 完全クリア', isCorrect: true, isReview: false, isCircleMiss: false };
+      }
+      if (isCorrect && (conf === 'T' || conf === 'X')) {
+        const mark = conf === 'T' ? '△' : '✕';
+        return { code: 'lucky', label: `〇${mark} 運正解（要復習）`, isCorrect: true, isReview: true, isCircleMiss: false };
+      }
+      if (isCorrect && !conf) {
+        return { code: 'lucky', label: '〇(未) 確信度未入力（要復習）', isCorrect: true, isReview: true, isCircleMiss: false };
+      }
+      if (!isCorrect && conf === 'O') {
+        return { code: 'circle_miss', label: '✕(〇) 最優先・〇誤答', isCorrect: false, isReview: true, isCircleMiss: true };
+      }
+      const mark = conf === 'T' ? '△' : (conf === 'X' ? '✕' : '未');
+      return { code: 'miss', label: `✕(${mark}) 不正解（要復習）`, isCorrect: false, isReview: true, isCircleMiss: false };
+    }
+
+    // =========================================================================
+    // 3. UIレンダリング関数
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function updateProgressBar() {
+      const qs = getModeQuestions();
+      const total = qs.length;
+      let answered = 0;
+      qs.forEach(q => {
+        const a = state.answers[q.id];
+        if (a && a.choice !== null && a.conf !== null) answered++;
+      });
+
+      document.getElementById('currentModeLabel').textContent =
+        state.mode === 'review' ? `🔁 要復習ストック（${total}問）` : MODE_LABELS[state.mode];
+      document.getElementById('answeredCount').textContent = answered;
+      document.getElementById('totalCount').textContent = total;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function updateHeaderAndTabs() {
+      const badge = document.getElementById('headerStatusBadge');
+      if (state.isGraded) {
+        badge.textContent = '採点済・解説解除';
+        badge.className = 'shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200';
+      } else {
+        badge.textContent = '演習中（解説ロック）';
+        badge.className = 'shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-navy-700 border border-sky-400/40 text-sky-200';
+      }
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        if (active) {
+          btn.className = 'mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-white text-navy-800 shadow-sm';
+        } else {
+          btn.className = 'mode-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-navy-700/80 text-slate-200 hover:bg-navy-700';
+        }
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionList');
+      const emptyState = document.getElementById('emptyState');
+      const gradeArea = document.getElementById('gradeActionArea');
+      const qs = getModeQuestions();
+
+      // 採点後フィルター適用
+      let visibleQs = qs;
+      if (state.isGraded && state.resultFilter !== 'all') {
+        visibleQs = qs.filter(q => {
+          const ev = evaluateQuestion(q);
+          if (state.resultFilter === 'circle_miss') return ev.isCircleMiss;
+          if (state.resultFilter === 'review') return ev.isReview;
+          if (state.resultFilter === 'clear') return ev.code === 'clear';
+          return true;
+        });
+      }
+
+      if (visibleQs.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (state.mode === 'review' && qs.length === 0) {
+          document.getElementById('emptyStateTitle').textContent = '要復習ストックは現在0問です';
+          document.getElementById('emptyStateDesc').textContent = 'まずは他のタブから演習して採点すると、不正解および△・✕正解の問題がここに自動蓄積されます。';
+        } else {
+          document.getElementById('emptyStateTitle').textContent = 'このフィルターに該当する問題はありません';
+          document.getElementById('emptyStateDesc').textContent = '上部のフィルターを切り替えて他の問題を確認してください。';
+        }
+        gradeArea.classList.add('hidden');
+        updateProgressBar();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      if (state.isGraded) {
+        gradeArea.classList.add('hidden');
+      } else {
+        gradeArea.classList.remove('hidden');
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      visibleQs.forEach((q, idx) => {
+        const ans = state.answers[q.id] || { choice: null, conf: null };
+        const ev = state.isGraded ? evaluateQuestion(q) : null;
+
+        const card = document.createElement('article');
+        card.id = `q-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition';
+
+        // 判定バッジHTML（採点後のみ）
+        let badgeHtml = '';
+        if (state.isGraded && ev) {
+          let badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          if (ev.code === 'lucky') badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
+          if (ev.code === 'circle_miss') badgeClass = 'bg-red-100 text-red-800 border-red-300';
+          if (ev.code === 'miss') badgeClass = 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200';
+          badgeHtml = `<span class="text-xs font-bold px-2.5 py-1 rounded-full border ${badgeClass}">${ev.label}</span>`;
+        }
+
+        // カテゴリ色タグ
+        const catTagClass =
+          q.category === 'redcard' ? 'bg-red-50 text-red-700 border-red-200' :
+          q.category === 'am32' ? 'bg-sky-50 text-sky-700 border-sky-200' :
+          'bg-orange-50 text-orange-700 border-orange-200';
+
+        // 選択肢HTML生成
+        const choicesHtml = q.choices.map((choiceText, cIdx) => {
+          const num = cIdx + 1;
+          const isSelected = ans.choice === num;
+          const isCorrectChoice = q.answer === num;
+
+          let btnStyle = 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50';
+          let numCircleStyle = 'bg-slate-100 text-slate-700 border-slate-300';
+          let rightIcon = '';
+
+          if (!state.isGraded) {
+            if (isSelected) {
+              btnStyle = 'bg-navy-50 border-navy-700 ring-2 ring-navy-700/20 text-navy-900 font-bold';
+              numCircleStyle = 'bg-navy-700 text-white border-navy-700';
+            }
+          } else {
+            // 採点後の色分けハイライト
+            if (isCorrectChoice) {
+              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+              numCircleStyle = 'bg-emerald-600 text-white border-emerald-600';
+              rightIcon = '<span class="ml-auto shrink-0 text-xs font-black text-emerald-700">正答</span>';
+            } else if (isSelected && !isCorrectChoice) {
+              btnStyle = 'bg-rose-50 border-rose-400 text-rose-900 font-bold';
+              numCircleStyle = 'bg-rose-600 text-white border-rose-600';
+              rightIcon = '<span class="ml-auto shrink-0 text-xs font-black text-rose-700">選択</span>';
+            } else {
+              btnStyle = 'bg-slate-50/70 border-slate-200 text-slate-500';
+            }
+          }
+
+          return `
+            <button type="button"
+              data-qid="${q.id}" data-choice="${num}"
+              ${state.isGraded ? 'disabled' : ''}
+              class="choice-btn w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${btnStyle} ${state.isGraded ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 ${numCircleStyle}">${num}</span>
+              <span class="text-sm sm:text-base leading-snug flex-1">${escapeHtml(choiceText)}</span>
+              ${rightIcon}
+            </button>
+          `;
+        }).join('');
+
+        // 確信度ボタンHTML生成
+        const confOptions = [
+          { key: 'O', label: '〇 根拠＋他3肢否定', activeClass: 'bg-emerald-600 text-white border-emerald-600 shadow-sm' },
+          { key: 'T', label: '△ 迷った', activeClass: 'bg-amber-500 text-white border-amber-500 shadow-sm' },
+          { key: 'X', label: '✕ 勘', activeClass: 'bg-rose-600 text-white border-rose-600 shadow-sm' }
+        ];
+
+        const confHtml = confOptions.map(opt => {
+          const isSelected = ans.conf === opt.key;
+          const baseClass = isSelected
+            ? opt.activeClass
+            : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+          return `
+            <button type="button"
+              data-qid="${q.id}" data-conf="${opt.key}"
+              ${state.isGraded ? 'disabled' : ''}
+              class="conf-btn flex-1 py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center ${baseClass} ${state.isGraded ? 'cursor-default opacity-90' : 'cursor-pointer active:scale-[0.98]'}">
+              ${opt.label}
+            </button>
+          `;
+        }).join('');
+
+        // 裏解答・解説エリア（採点前は完全ロック＆DOM上にも解説文字列を出さない）
+        let explanationAreaHtml = '';
+        if (!state.isGraded) {
+          explanationAreaHtml = `
+            <div class="bg-slate-100 border-t border-slate-200 px-4 py-3 text-center select-none">
+              <p class="text-xs font-bold text-slate-400 flex items-center justify-center gap-1.5">
+                <span>🔒</span> 採点後に裏解答・解説がロック解除されます
+              </p>
+            </div>
+          `;
+        } else {
+          const isOpen = !!state.openAccordions[q.id];
+          explanationAreaHtml = `
+            <div class="border-t border-slate-200">
+              <button type="button" data-toggle-qid="${q.id}"
+                class="accordion-toggle w-full px-4 py-3 bg-navy-50/70 hover:bg-navy-50 text-navy-800 text-xs sm:text-sm font-bold flex items-center justify-between transition">
+                <span class="flex items-center gap-1.5">
+                  <span>📖</span> ${isOpen ? '裏解答・解説を閉じる' : 'タップして裏解答・解説を展開'}
+                </span>
+                <span class="text-xs transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}">▼</span>
+              </button>
+              <div id="acc-body-${q.id}" class="${isOpen ? 'block' : 'hidden'} px-4 py-4 bg-white space-y-3 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <p class="font-black text-emerald-900 mb-1">【正答：${q.answer}】正答の根拠</p>
+                  <p class="text-slate-800">${escapeHtml(q.rationale)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="font-bold text-slate-800 mb-1">【誤り選択肢の根拠（他3肢の否定）】</p>
+                  <p class="text-slate-700">${escapeHtml(q.wrongRationale)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                  <p class="font-bold text-amber-900 mb-1">【混同しやすい対比ポイント】</p>
+                  <p class="text-amber-950 font-medium">${escapeHtml(q.contrast)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="p-4 sm:p-5">
+            <!-- カードヘッダー -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-navy-800 text-white">Q${idx + 1}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${catTagClass}">${escapeHtml(q.source)}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+
+            <!-- 問題文 -->
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line mb-4">${escapeHtml(q.text)}</p>
+
+            <!-- 4選択肢 -->
+            <div class="space-y-2.5 mb-4">
+              ${choicesHtml}
+            </div>
+
+            <!-- 確信度マーキング -->
+            <div class="pt-3 border-t border-slate-100">
+              <p class="text-[11px] font-bold text-slate-500 mb-2">確信度マーキング（必須）</p>
+              <div class="flex gap-2">
+                ${confHtml}
+              </div>
+            </div>
+          </div>
+          ${explanationAreaHtml}
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(fragment);
+      updateProgressBar();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 4. 採点処理・ダッシュボード更新・クリップボード報告
+    // =========================================================================
+    function executeGrading() {
+      const qs = getModeQuestions();
+      if (qs.length === 0) return;
+
+      let rawCorrect = 0;
+      let trueCorrect = 0;
+      let circleTotal = 0;
+      let circleMissIds = [];
+      let reviewIdsInSet = [];
+
+      qs.forEach(q => {
+        const ans = state.answers[q.id] || { choice: null, conf: null };
+        const ev = evaluateQuestion(q);
+
+        if (ev.isCorrect) rawCorrect++;
+        if (ev.code === 'clear') trueCorrect++;
+        if (ans.conf === 'O') circleTotal++;
+        if (ev.isCircleMiss) circleMissIds.push(q);
+        if (ev.isReview) reviewIdsInSet.push(q.id);
+      });
+
+      // 要復習ストックの更新（今回クリアした問題はストックから除外し、今回要復習になった問題を追加）
+      const clearedIds = qs.filter(q => evaluateQuestion(q).code === 'clear').map(q => q.id);
+      const nextStock = state.reviewStockIds
+        .filter(id => !clearedIds.includes(id))
+        .concat(reviewIdsInSet);
+      saveReviewStock(nextStock);
+
+      const total = qs.length;
+      const rawPct = ((rawCorrect / total) * 100).toFixed(1);
+      const truePct = ((trueCorrect / total) * 100).toFixed(1);
+      const circlePct = circleTotal > 0 ? (((circleTotal - circleMissIds.length) / circleTotal) * 100).toFixed(1) : '—';
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      state.lastStats = {
+        dateStr,
+        modeLabel: state.mode === 'review' ? `要復習ストック（${total}問）` : MODE_LABELS[state.mode],
+        total,
+        rawCorrect,
+        rawPct,
+        trueCorrect,
+        truePct,
+        circleTotal,
+        circleMissCount: circleMissIds.length,
+        circlePct,
+        circleMissSources: circleMissIds.map(q => q.source),
+        reviewCount: reviewIdsInSet.length,
+        reviewSources: qs.filter(q => reviewIdsInSet.includes(q.id)).map(q => q.source)
+      };
+
+      saveHistory(state.lastStats);
+
+      state.isGraded = true;
+      state.resultFilter = 'all';
+      state.openAccordions = {};
+
+      renderDashboard();
+      updateHeaderAndTabs();
+      renderQuestions();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('採点が完了し、裏解答・解説がロック解除されました');
+    }
+
+    function renderDashboard() {
+      const dash = document.getElementById('resultDashboard');
+      const s = state.lastStats;
+      if (!state.isGraded || !s) {
+        dash.classList.add('hidden');
+        return;
+      }
+      dash.classList.remove('hidden');
+
+      document.getElementById('gradedTimestamp').textContent = s.dateStr;
+      document.getElementById('statRawScore').textContent = s.rawCorrect;
+      document.getElementById('statRawTotal').textContent = s.total;
+      document.getElementById('statRawPct').textContent = `${s.rawPct}%`;
+
+      document.getElementById('statTrueScore').textContent = s.trueCorrect;
+      document.getElementById('statTrueTotal').textContent = s.total;
+      document.getElementById('statTruePct').textContent = `${s.truePct}%`;
+
+      document.getElementById('statCirclePct').textContent = s.circleTotal > 0 ? `${s.circlePct}%` : '—';
+      document.getElementById('statCircleMiss').textContent = `〇誤答：${s.circleMissCount}問`;
+      document.getElementById('statReviewCount').textContent = s.reviewCount;
+
+      const circleBox = document.getElementById('statCircleBox');
+      const alertEl = document.getElementById('circleMissAlert');
+      if (s.circleMissCount > 0) {
+        circleBox.className = 'bg-red-50 border border-red-300 rounded-xl p-3';
+        document.getElementById('statCirclePct').className = 'mt-1 text-xl font-black text-red-700';
+        document.getElementById('statCircleMiss').className = 'text-xs font-bold text-red-700 mt-0.5';
+        alertEl.classList.remove('hidden');
+        document.getElementById('circleMissAlertCount').textContent = s.circleMissCount;
+      } else {
+        circleBox.className = 'bg-sky-50 border border-sky-200 rounded-xl p-3';
+        document.getElementById('statCirclePct').className = 'mt-1 text-xl font-black text-sky-900';
+        document.getElementById('statCircleMiss').className = 'text-xs font-bold text-sky-700 mt-0.5';
+        alertEl.classList.add('hidden');
+      }
+
+      // フィルターボタンのアクティブ状態更新
+      document.querySelectorAll('.result-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === state.resultFilter) {
+          btn.className = 'result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-700 text-white';
+        } else {
+          btn.className = 'result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+    }
+
+    function copyReportToClipboard() {
+      const s = state.lastStats;
+      if (!s) return;
+
+      const lines = [
+        `【第35回鍼灸国試 Phase 1 Web問題集 採点報告】`,
+        `実施日時：${s.dateStr}`,
+        `実施セット：${s.modeLabel}`,
+        `■ 素点（見かけ）：${s.rawCorrect}/${s.total}（${s.rawPct}%）`,
+        `■ 真の実力点（〇正解）：${s.trueCorrect}/${s.total}（${s.truePct}%）`,
+        `■ 〇的中率：${s.circleTotal > 0 ? s.circlePct + '%' : '対象なし'}（〇誤答：${s.circleMissCount}問）`,
+        `■ 要復習ストック：${s.reviewCount}問`,
+        `・〇誤答一覧：${s.circleMissSources.length > 0 ? s.circleMissSources.join('、') : 'なし'}`,
+        `・要復習一覧：${s.reviewSources.length > 0 ? s.reviewSources.join('、') : 'なし'}`
+      ];
+      const text = lines.join('\n');
+
+      // iFrame環境でも確実に動く execCommand('copy') を使用
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast('📋 指導者報告用テキストをコピーしました');
+        } else {
+          showToast('コピーに失敗しました');
+        }
+      } catch (e) {
+        showToast('コピーに失敗しました');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function resetSession(targetMode) {
+      if (targetMode) state.mode = targetMode;
+      state.isGraded = false;
+      state.resultFilter = 'all';
+      state.answers = {};
+      state.openAccordions = {};
+      state.lastStats = null;
+
+      renderDashboard();
+      updateHeaderAndTabs();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. イベントリスナー設定
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      updateHeaderAndTabs();
+      renderQuestions();
+
+      // モード切替タブ
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextMode = btn.dataset.mode;
+          if (nextMode === state.mode && !state.isGraded) return;
+          resetSession(nextMode);
+        });
+      });
+
+      // 問題リスト内のクリック委譲（選択肢・確信度・アコーディオン）
+      document.getElementById('questionList').addEventListener('click', (e) => {
+        // 選択肢クリック
+        const choiceBtn = e.target.closest('.choice-btn');
+        if (choiceBtn && !state.isGraded) {
+          const qid = Number(choiceBtn.dataset.qid);
+          const choice = Number(choiceBtn.dataset.choice);
+          if (!state.answers[qid]) state.answers[qid] = { choice: null, conf: null };
+          state.answers[qid].choice = choice;
+          renderQuestions();
+          return;
+        }
+
+        // 確信度クリック
+        const confBtn = e.target.closest('.conf-btn');
+        if (confBtn && !state.isGraded) {
+          const qid = Number(confBtn.dataset.qid);
+          const conf = confBtn.dataset.conf;
+          if (!state.answers[qid]) state.answers[qid] = { choice: null, conf: null };
+          state.answers[qid].conf = conf;
+          renderQuestions();
+          return;
+        }
+
+        // アコーディオン開閉（採点後のみ）
+        const toggleBtn = e.target.closest('.accordion-toggle');
+        if (toggleBtn && state.isGraded) {
+          const qid = Number(toggleBtn.dataset.toggleQid);
+          state.openAccordions[qid] = !state.openAccordions[qid];
+          renderQuestions();
+          return;
+        }
+      });
+
+      // 採点ボタンクリック（未入力チェック）
+      let firstUnansweredId = null;
+      document.getElementById('gradeBtn').addEventListener('click', () => {
+        const qs = getModeQuestions();
+        const missing = [];
+        qs.forEach((q, idx) => {
+          const a = state.answers[q.id];
+          if (!a || a.choice === null || a.conf === null) {
+            missing.push({ qid: q.id, num: idx + 1 });
+          }
+        });
+
+        if (missing.length > 0) {
+          firstUnansweredId = missing[0].qid;
+          document.getElementById('unansweredNumbers').textContent =
+            missing.map(m => `Q${m.num}`).join('、');
+          document.getElementById('unansweredModal').classList.remove('hidden');
+        } else {
+          executeGrading();
+        }
+      });
+
+      // モーダル操作
+      document.getElementById('jumpUnansweredBtn').addEventListener('click', () => {
+        document.getElementById('unansweredModal').classList.add('hidden');
+        if (firstUnansweredId) {
+          const el = document.getElementById(`q-card-${firstUnansweredId}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-amber-400');
+            setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 1800);
+          }
+        }
+      });
+
+      document.getElementById('forceGradeBtn').addEventListener('click', () => {
+        document.getElementById('unansweredModal').classList.add('hidden');
+        executeGrading();
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('unansweredModal').classList.add('hidden');
+      });
+
+      // ダッシュボード操作
+      document.getElementById('copyReportBtn').addEventListener('click', copyReportToClipboard);
+
+      document.getElementById('retryReviewBtn').addEventListener('click', () => {
+        if (state.reviewStockIds.length === 0) {
+          showToast('要復習ストックは0問です！全問完全クリア！');
+          return;
+        }
+        resetSession('review');
+        showToast('要復習ストックのみで再挑戦します（解説再ロック）');
+      });
+
+      document.getElementById('retryAllBtn').addEventListener('click', () => {
+        resetSession(state.mode);
+        showToast('最初からやり直します（解説再ロック）');
+      });
+
+      // 結果フィルター
+      document.querySelectorAll('.result-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.resultFilter = btn.dataset.filter;
+          renderDashboard();
+          renderQuestions();
+        });
+      });
+
+      // 一括展開・折りたたみ
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        getModeQuestions().forEach(q => { state.openAccordions[q.id] = true; });
+        renderQuestions();
+      });
+
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        state.openAccordions = {};
+        renderQuestions();
+      });
+    });
+  </script>
+</body>
+</html>
