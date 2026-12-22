@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>第35回 鍼灸国試 統合マスター問題集 Ver.2</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-dark: #1e40af;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: 64px;
+}
+header.app-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 16px 16px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.18);
+}
+.header-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.app-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.app-sub {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.countdown-badge {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 12px 30px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.muted { color: var(--muted); font-size: 0.82rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.15s ease;
+  font-family: inherit;
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
+.btn-outline:hover { background: #f8fafc; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-warn { background: #d97706; color: #fff; }
+.btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+.btn-block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Progress bars */
+.pbar-wrap {
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+  width: 100%;
+}
+.pbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #16a34a);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.pbar-fill.danger { background: linear-gradient(90deg, #dc2626, #f97316); }
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.kpi-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.kpi-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+.kpi-val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; color: var(--text); }
+.kpi-sub { font-size: 0.7rem; color: var(--muted); }
+
+/* Resume Banner */
+.banner {
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1.5px solid;
+}
+.banner-resume { background: #eff6ff; border-color: #60a5fa; }
+.banner-result { background: #f0fdf4; border-color: #4ade80; }
+.banner-alert { background: var(--danger-soft); border-color: #f87171; color: var(--danger); }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.b-blue { background: #dbeafe; color: #1d4ed8; }
+.b-green { background: #dcfce7; color: #15803d; }
+.b-amber { background: #fef3c7; color: #b45309; }
+.b-red { background: #fee2e2; color: #b91c1c; }
+.b-purple { background: #ede9fe; color: #6d28d9; }
+.b-slate { background: #e2e8f0; color: #334155; }
+
+/* 7-Category Dashboard */
+.cat-list { display: flex; flex-direction: column; gap: 10px; }
+.cat-row {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fff;
+}
+.cat-row.cat-weak {
+  border-color: #ef4444;
+  background: #fffbfb;
+  box-shadow: 0 0 0 1px rgba(239,68,68,0.12);
+}
+.cat-row.cat-strong { border-color: #86efac; }
+.cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cat-name { font-weight: 800; font-size: 0.9rem; }
+.cat-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+  color: #334155;
+}
+.cat-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Phase Cards */
+.phase-grid { display: flex; flex-direction: column; gap: 10px; }
+.phase-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+}
+.phase-card.p4-card { border-color: #fcd34d; background: #fffdf5; }
+.phase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.phase-title { font-weight: 800; font-size: 0.92rem; }
+.phase-desc { font-size: 0.77rem; color: var(--muted); margin-bottom: 8px; }
+
+/* Toggle Switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+}
+.toggle-row:last-child { border-bottom: none; }
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: #cbd5e1; transition: .2s; border-radius: 24px;
+}
+.slider:before {
+  position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+  background: white; transition: .2s; border-radius: 50%;
+}
+input:checked + .slider { background: var(--primary); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* Quiz View */
+.quiz-bar {
+  position: sticky;
+  top: 66px;
+  z-index: 30;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.q-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.q-card.q-complete { border-color: #93c5fd; }
+.q-card.q-incomplete-highlight { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); }
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.q-num { font-weight: 900; font-size: 0.92rem; color: var(--primary-dark); }
+.q-text { font-size: 0.96rem; font-weight: 700; margin-bottom: 12px; white-space: pre-wrap; }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.choice-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.45;
+}
+.choice-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+.choice-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.choice-btn.selected .choice-idx {
+  background: var(--primary);
+  color: #fff;
+}
+
+.conf-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+.conf-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.conf-btn {
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+.conf-btn.sel-O { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.conf-btn.sel-T { background: #d97706; border-color: #d97706; color: #fff; }
+.conf-btn.sel-X { background: #64748b; border-color: #64748b; color: #fff; }
+
+/* Level 2 Concept Check Box */
+.l2-box {
+  margin-top: 12px;
+  border: 1.5px solid #7c3aed;
+  background: var(--purple-soft);
+  border-radius: 10px;
+  padding: 12px;
+}
+.l2-head {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--purple);
+  margin-bottom: 4px;
+}
+.l2-q { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: #1e1b4b; }
+.l2-opts { display: flex; flex-direction: column; gap: 6px; }
+.l2-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.l2-opt input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--purple); flex-shrink: 0; }
+.l2-opt.checked { border-color: var(--purple); background: #faf5ff; font-weight: 700; }
+
+/* Result View */
+.result-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.res-pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.filter-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.filter-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+.rev-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.rev-card.st-perfect { border-left: 5px solid var(--success); }
+.rev-card.st-l2fail { border-left: 5px solid var(--purple); background: #fdfcff; }
+.rev-card.st-omiss { border-left: 5px solid var(--danger); background: #fffafa; }
+.rev-card.st-half { border-left: 5px solid #d97706; }
+.rev-card.st-miss { border-left: 5px solid #64748b; }
+
+.exp-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.85rem;
+}
+.exp-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+.l2-review {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+
+/* Table */
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+.mini-table th, .mini-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 4px;
+  text-align: left;
+}
+.mini-table th { color: var(--muted); font-weight: 700; background: #f8fafc; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+.toast.show { opacity: 1; }
+
+/* Backup textarea */
+textarea.code-box {
+  width: 100%;
+  min-height: 92px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 6px;
+  word-break: break-all;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 520px) {
+  .kpi-val { font-size: 1.05rem; }
+  .result-summary-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .quiz-bar { top: 62px; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div>
+      <div class="app-title">第35回 鍼灸国試 統合マスター Ver.2</div>
+      <div class="app-sub">7分野習熟度・〇限定第2関門・自動保存・2回連続卒業</div>
+    </div>
+    <div class="countdown-badge" id="countdownBadge">計算中...</div>
+  </div>
+</header>
+
+<main id="appRoot">
+  <div class="card">問題データを読み込んでいます...</div>
+</main>
+
+<div id="toast" class="toast">保存しました</div>
+
+<!-- 問題データJS（分割構成：今後のPhase 5も data_p5.js を置くだけで自動統合） -->
+<script>window.KOKUSHI_BANKS = [];</script>
+<script src="./data_p1_2.js"></script>
+<script src="./data_p3_35_4.js"></script>
+<script src="./data_p5.js" onerror="/* Phase 5未追加時は静かにスキップ */"></script>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "kokushi35_master_v2_data";
+  const EXAM_DATE = new Date("2027-02-28T09:00:00+09:00");
+  const P4_RECOMMEND_DATE = new Date("2027-01-19T00:00:00+09:00");
+
+  const CATEGORIES = [
+    { id: 1, name: "1. 基礎医学（要所）", desc: "自律神経・ホルモン・神経伝導・痛覚生理・主要筋と支配神経" },
+    { id: 2, name: "2. 臨床医学・リハ・検査", desc: "神経根・末梢神経麻痺・徒手検査・疾患像・評価法・装具" },
+    { id: 3, name: "3. 法規・衛生・最新知識", desc: "関係法規・感染症対策・最新統計・ガイドライン・欧文略語" },
+    { id: 4, name: "4. 東洋医学概論", desc: "五行・蔵象・気血津液・病因病機・弁証・治法八法・補瀉手技" },
+    { id: 5, name: "5. 経絡経穴概論", desc: "流注・要穴（五兪/下合/八会/絡郄/募兪）・取穴・深刺リスク・奇穴" },
+    { id: 6, name: "6. 東洋医学臨床論", desc: "弁証論治・配穴・連問・疾患→筋→治療穴・症候臨床・スポーツ障害" },
+    { id: 7, name: "7. はり・きゅう理論", desc: "鍼灸用具・手技・消毒/禁忌・神経生理・炎症/免疫反応" }
+  ];
+
+  const PHASES = [
+    { id: "1", title: "Phase 1：緊急止血＆〇基準再建", desc: "対比逆転・はりきゅう理論生理・基礎必須・法規の止血コア" },
+    { id: "2", title: "Phase 2：高ROI 3ブロック＆午後底上げ", desc: "経絡経穴精鋭・東洋臨床弁証・リハ/臨床・はりきゅう実戦" },
+    { id: "3", title: "Phase 3：第32回 午後 要復習40問", desc: "再学習テキスト（Part 1〜3）と1対1で完全連動" },
+    { id: "3.5", title: "Phase 3.5：弱点補強パック（厳選28問）", desc: "年度またぎ再発コア・疾患→筋→穴3段変換・東洋概論対比" },
+    { id: "4", title: "Phase 4：最新アップデート＆難化検証", desc: "欧文略語・JSH2025/統計/定期接種・2026症候臨床・スポーツ障害", badge: "1/19〜推奨", isP4: true },
+    { id: "5", title: "Phase 5：改変再テスト＆最終調整", desc: "2月直前期の最終弱点・改変問題セット", optional: true }
+  ];
+
+  const BANK = Array.isArray(window.KOKUSHI_BANKS) ? window.KOKUSHI_BANKS : [];
+  const BANK_MAP = {};
+  BANK.forEach(q => { BANK_MAP[q.id] = q; });
+
+  // Default state
+  function defaultState() {
+    const now = new Date();
+    return {
+      version: 2,
+      settings: {
+        gradTarget: 2,
+        shuffle: true,
+        includeP4InRandom: now >= P4_RECOMMEND_DATE
+      },
+      // mastery[qid] = { streak, perfect, attempts, oTries, oMiss, l2Fail, lastDate, lastStatus, dangerFlag }
+      mastery: {},
+      activeSession: null,
+      lastResult: null
+    };
+  }
+
+  let state = loadState();
+  let currentView = "home"; // home | quiz | result | hof | settings
+  let resultFilter = "all";
+  let expandAllExp = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          version: 2,
+          settings: Object.assign(def.settings, parsed.settings || {}),
+          mastery: parsed.mastery || {},
+          activeSession: parsed.activeSession || null,
+          lastResult: parsed.lastResult || null
+        };
+      }
+    } catch (e) { console.error(e); }
+    return defaultState();
+  }
+
+  function saveState(silent) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!silent) showToast("自動保存しました");
+    } catch (e) {
+      showToast("保存に失敗しました（プライベートブラウズを確認してください）");
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function updateCountdown() {
+    const el = document.getElementById("countdownBadge");
+    if (!el) return;
+    const now = new Date();
+    const diffDays = Math.ceil((EXAM_DATE - now) / (1000 * 60 * 60 * 24));
+    if (diffDays > 0) el.textContent = `本番(2/28)まであと ${diffDays}日`;
+    else if (diffDays === 0) el.textContent = "本日が試験本番！";
+    else el.textContent = "第35回 試験終了";
+  }
+
+  function getM(qid) {
+    return state.mastery[qid] || {
+      streak: 0, perfect: 0, attempts: 0, oTries: 0, oMiss: 0, l2Fail: 0,
+      lastDate: "", lastStatus: "", dangerFlag: false
+    };
+  }
+
+  function isGraduated(qid) {
+    return getM(qid).streak >= state.settings.gradTarget;
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getCatName(catId) {
+    const c = CATEGORIES.find(x => x.id === catId);
+    return c ? c.name : `分野${catId}`;
+  }
+
+  // Compute statistics
+  function computeOverallStats() {
+    let total = BANK.length;
+    let grad = 0;
+    let attempts = 0;
+    let perfect = 0;
+    let dangerCount = 0;
+    BANK.forEach(q => {
+      const m = getM(q.id);
+      if (m.streak >= state.settings.gradTarget) grad++;
+      attempts += m.attempts;
+      perfect += m.perfect;
+      if (m.dangerFlag) dangerCount++;
+    });
+    return {
+      total, grad,
+      gradPct: total ? Math.round((grad / total) * 100) : 0,
+      attempts, perfect,
+      perfectPct: attempts ? Math.round((perfect / attempts) * 100) : null,
+      dangerCount
+    };
+  }
+
+  function computeCatStats(catId) {
+    const list = BANK.filter(q => q.cat === catId);
+    let total = list.length, grad = 0, attempts = 0, perfect = 0, ungrad = 0;
+    list.forEach(q => {
+      const m = getM(q.id);
+      if (m.streak >= state.settings.gradTarget) grad++;
+      else ungrad++;
+      attempts += m.attempts;
+      perfect += m.perfect;
+    });
+    return {
+      total, grad, ungrad,
+      gradPct: total ? Math.round((grad / total) * 100) : 0,
+      attempts, perfect,
+      perfectPct: attempts ? Math.round((perfect / attempts) * 100) : null
+    };
+  }
+
+  function computePhaseStats(phaseId) {
+    const list = BANK.filter(q => q.phase === phaseId);
+    let total = list.length, grad = 0, ungrad = 0;
+    list.forEach(q => {
+      if (isGraduated(q.id)) grad++;
+      else ungrad++;
+    });
+    return {
+      total, grad, ungrad,
+      gradPct: total ? Math.round((grad / total) * 100) : 0
+    };
+  }
+
+  // Start a quiz session
+  function startQuiz(title, questionList) {
+    if (!questionList || questionList.length === 0) {
+      showToast("対象の問題がありません（すべて卒業済みです！）");
+      return;
+    }
+    const items = questionList.map(q => {
+      const cOrder = state.settings.shuffle ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3];
+      const l2Idx = q.l2opts.map((_, idx) => idx);
+      const l2Order = state.settings.shuffle ? shuffleArr(l2Idx) : l2Idx;
+      return {
+        qid: q.id,
+        cOrder: cOrder,     // displayed idx -> original choice idx
+        l2Order: l2Order,   // displayed idx -> original l2opt idx
+        choice: null,       // selected ORIGINAL choice idx
+        conf: null,         // "O" | "T" | "X"
+        l2Sel: []           // array of selected ORIGINAL l2opt indices
+      };
+    });
+    state.activeSession = {
+      title: title,
+      startedAt: new Date().toISOString(),
+      items: items
+    };
+    saveState(true);
+    currentView = "quiz";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startRandomQuiz(limitCount) {
+    const includeP4 = state.settings.includeP4InRandom;
+    let pool = BANK.filter(q => {
+      if (!includeP4 && q.phase === "4") return false;
+      return !isGraduated(q.id);
+    });
+    if (pool.length === 0) {
+      showToast("対象範囲の問題はすべて卒業済みです！");
+      return;
+    }
+    // Prioritize dangerFlag (past O-miss / L2 fail), then unattempted, then remaining
+    const danger = shuffleArr(pool.filter(q => getM(q.id).dangerFlag));
+    const unattempted = shuffleArr(pool.filter(q => !getM(q.id).dangerFlag && getM(q.id).attempts === 0));
+    const others = shuffleArr(pool.filter(q => !getM(q.id).dangerFlag && getM(q.id).attempts > 0));
+    const combined = [...danger, ...unattempted, ...others].slice(0, limitCount);
+    const label = `全統合ランダム${combined.length}問（${includeP4 ? "Phase 4含む" : "Phase 4除く"}・未卒業優先）`;
+    startQuiz(label, shuffleArr(combined));
+  }
+
+  function startDangerQuiz() {
+    const pool = BANK.filter(q => getM(q.id).dangerFlag);
+    if (pool.length === 0) {
+      showToast("現在、〇誤答・第2関門落ちの要リベンジ問題はありません！");
+      return;
+    }
+    startQuiz(`〇誤答・第2関門落ち リベンジ演習（${pool.length}問）`, shuffleArr(pool));
+  }
+
+  function startCategoryQuiz(catId, onlyUngrad) {
+    let pool = BANK.filter(q => q.cat === catId);
+    if (onlyUngrad) pool = pool.filter(q => !isGraduated(q.id));
+    if (pool.length === 0) {
+      showToast("この分野の未卒業問題はありません！");
+      return;
+    }
+    const cname = getCatName(catId);
+    const label = `${cname}（${onlyUngrad ? "未卒業のみ" : "全問"}・${pool.length}問）`;
+    startQuiz(label, state.settings.shuffle ? shuffleArr(pool) : pool);
+  }
+
+  function startPhaseQuiz(phaseId, onlyUngrad) {
+    let pool = BANK.filter(q => q.phase === phaseId);
+    if (onlyUngrad) pool = pool.filter(q => !isGraduated(q.id));
+    if (pool.length === 0) {
+      showToast(`Phase ${phaseId} の未卒業問題はありません！`);
+      return;
+    }
+    const label = `Phase ${phaseId}（${onlyUngrad ? "未卒業のみ" : "全問"}・${pool.length}問）`;
+    startQuiz(label, pool);
+  }
+
+  // Grading logic
+  function gradeActiveSession() {
+    const sess = state.activeSession;
+    if (!sess) return;
+
+    // Validate all answered
+    let firstIncompleteIdx = -1;
+    let incompleteMsg = "";
+    for (let i = 0; i < sess.items.length; i++) {
+      const it = sess.items[i];
+      if (it.choice === null) {
+        firstIncompleteIdx = i;
+        incompleteMsg = `第${i + 1}問の選択肢が未選択です`;
+        break;
+      }
+      if (!it.conf) {
+        firstIncompleteIdx = i;
+        incompleteMsg = `第${i + 1}問の確信度（〇・△・✕）が未選択です`;
+        break;
+      }
+      if (it.conf === "O" && (!it.l2Sel || it.l2Sel.length === 0)) {
+        firstIncompleteIdx = i;
+        incompleteMsg = `第${i + 1}問は「〇」選択のため、第2関門を1つ以上選んでください`;
+        break;
+      }
+    }
+
+    if (firstIncompleteIdx >= 0) {
+      showToast(incompleteMsg);
+      const card = document.getElementById(`qcard-${firstIncompleteIdx}`);
+      if (card) {
+        card.classList.add("q-incomplete-highlight");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => card.classList.remove("q-incomplete-highlight"), 2500);
+      }
+      return;
+    }
+
+    const today = todayStr();
+    const records = [];
+    let rawCorrect = 0;
+    let trueCorrect = 0; // 完全〇
+    let oCount = 0;
+    let oMissCount = 0;
+    let l2FailCount = 0;
+    let halfCount = 0;
+    let missCount = 0;
+    let newlyGraduated = 0;
+    let sameDayNotice = 0;
+
+    sess.items.forEach((it, idx) => {
+      const q = BANK_MAP[it.qid];
+      if (!q) return;
+      const m = Object.assign({}, getM(q.id));
+      const prevStreak = m.streak;
+      const wasGrad = prevStreak >= state.settings.gradTarget;
+
+      const mainOk = (it.choice === q.ans);
+      if (mainOk) rawCorrect++;
+
+      let l2Ok = null;
+      if (it.conf === "O") {
+        oCount++;
+        const selSorted = [...it.l2Sel].sort((a, b) => a - b);
+        const ansSorted = [...q.l2ans].sort((a, b) => a - b);
+        l2Ok = selSorted.length === ansSorted.length && selSorted.every((v, i) => v === ansSorted[i]);
+      }
+
+      let status = "";
+      if (it.conf === "O") {
+        m.oTries++;
+        if (mainOk && l2Ok) {
+          status = "perfect";
+          trueCorrect++;
+          m.perfect++;
+          if (m.lastDate === today && prevStreak > 0) sameDayNotice++;
+          m.streak = prevStreak + 1;
+          m.dangerFlag = false;
+        } else if (mainOk && !l2Ok) {
+          status = "l2fail";
+          l2FailCount++;
+          m.l2Fail++;
+          m.streak = 0;
+          m.dangerFlag = true;
+        } else {
+          status = "omiss";
+          oMissCount++;
+          m.oMiss++;
+          m.streak = 0;
+          m.dangerFlag = true;
+        }
+      } else {
+        if (mainOk) {
+          status = "half";
+          halfCount++;
+        } else {
+          status = "miss";
+          missCount++;
+        }
+        m.streak = 0;
+      }
+
+      m.attempts++;
+      m.lastDate = today;
+      m.lastStatus = status;
+      state.mastery[q.id] = m;
+
+      const nowGrad = m.streak >= state.settings.gradTarget;
+      if (!wasGrad && nowGrad) newlyGraduated++;
+
+      records.push({
+        num: idx + 1,
+        qid: q.id,
+        cat: q.cat,
+        phase: q.phase,
+        choice: it.choice,
+        ans: q.ans,
+        conf: it.conf,
+        l2Sel: it.l2Sel,
+        l2Ok: l2Ok,
+        mainOk: mainOk,
+        status: status,
+        prevStreak: prevStreak,
+        newStreak: m.streak,
+        newlyGraduated: (!wasGrad && nowGrad)
+      });
+    });
+
+    const total = records.length;
+    state.lastResult = {
+      title: sess.title,
+      gradedAt: new Date().toISOString(),
+      dateStr: today,
+      total: total,
+      rawCorrect: rawCorrect,
+      trueCorrect: trueCorrect,
+      oCount: oCount,
+      oMissCount: oMissCount,
+      l2FailCount: l2FailCount,
+      halfCount: halfCount,
+      missCount: missCount,
+      newlyGraduated: newlyGraduated,
+      sameDayNotice: sameDayNotice,
+      records: records
+    };
+    state.activeSession = null;
+    saveState(true);
+    resultFilter = "all";
+    expandAllExp = false;
+    currentView = "result";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast("採点完了！裏解答がロック解除されました");
+  }
+
+  // Generate LINE Report Text
+  function buildLineReport(res) {
+    const rawPct = Math.round((res.rawCorrect / res.total) * 100);
+    const truePct = Math.round((res.trueCorrect / res.total) * 100);
+    const oHitPct = res.oCount ? Math.round((res.trueCorrect / res.oCount) * 100) : 0;
+    const ov = computeOverallStats();
+
+    const oMissIds = res.records.filter(r => r.status === "omiss").map(r => r.qid);
+    const l2FailIds = res.records.filter(r => r.status === "l2fail").map(r => r.qid);
+
+    let lines = [];
+    lines.push(`【第35回 鍼灸国試アプリ 演習報告】`);
+    lines.push(`日時：${res.dateStr}`);
+    lines.push(`コース：${res.title}`);
+    lines.push(`━━━━━━━━━━`);
+    lines.push(`■ 素点：${res.rawCorrect}/${res.total}問（${rawPct}%）`);
+    lines.push(`■ 実質点(完全〇)：${res.trueCorrect}/${res.total}問（${truePct}%）`);
+    lines.push(`■ 〇的中率(第2関門含)：${oHitPct}%（${res.trueCorrect}/${res.oCount}）`);
+    lines.push(`・〇誤答(誤記憶)：${res.oMissCount}問`);
+    lines.push(`・〇却下(第2関門落)：${res.l2FailCount}問`);
+    lines.push(`・△✕半定着：${res.halfCount}問 / △✕誤答：${res.missCount}問`);
+    lines.push(`・今回新規卒業🏆：${res.newlyGraduated}問`);
+    if (oMissIds.length) lines.push(`🚨〇誤答ID：${oMissIds.join(", ")}`);
+    if (l2FailIds.length) lines.push(`🔒第2関門落ID：${l2FailIds.join(", ")}`);
+    lines.push(`━━━━━━━━━━`);
+    lines.push(`■ 全体進捗：卒業 ${ov.grad}/${ov.total}問（${ov.gradPct}%）`);
+    lines.push(`■ 7分野別 卒業率 / 完全〇率：`);
+    CATEGORIES.forEach(c => {
+      const cs = computeCatStats(c.id);
+      const pTxt = cs.perfectPct === null ? "未" : `${cs.perfectPct}%`;
+      const warn = (cs.perfectPct !== null && cs.perfectPct < 70) ? "⚠" : "";
+      lines.push(`  ${c.name.split(" ")[1]}：卒${cs.grad}/${cs.total}｜完全〇${pTxt}${warn}`);
+    });
+    return lines.join("\n");
+  }
+
+  // Backup / Restore Base64
+  function exportBackupCode() {
+    const payload = {
+      v: 2,
+      t: todayStr(),
+      s: state.settings,
+      m: state.mastery
+    };
+    const json = JSON.stringify(payload);
+    return btoa(unescape(encodeURIComponent(json)));
+  }
+
+  function importBackupCode(code) {
+    try {
+      const clean = code.trim().replace(/\s+/g, "");
+      const json = decodeURIComponent(escape(atob(clean)));
+      const parsed = JSON.parse(json);
+      if (!parsed || typeof parsed.m !== "object") throw new Error("Invalid format");
+      state.mastery = parsed.m;
+      if (parsed.s) state.settings = Object.assign(state.settings, parsed.s);
+      saveState(true);
+      showToast("バックアップから進捗を完全復元しました！");
+      render();
+    } catch (e) {
+      showToast("復元に失敗しました。コードが途中で切れていないか確認してください。");
+    }
+  }
+
+  function copyText(txt, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+    } else {
+      fallbackCopy(txt, msg);
+    }
+  }
+
+  function fallbackCopy(txt, msg) {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(msg); }
+    catch (e) { showToast("コピーに失敗しました"); }
+    document.body.removeChild(ta);
+  }
+
+  // ================= RENDERERS =================
+  function render() {
+    updateCountdown();
+    const root = document.getElementById("appRoot");
+
+    if (BANK.length === 0) {
+      root.innerHTML = `
+        <div class="banner banner-alert">
+          <div>
+            <strong>問題データJSファイルが読み込まれていません。</strong><br>
+            GitHub Pagesの同じフォルダに <code>index.html</code>・<code>data_p1_2.js</code>・<code>data_p3_35_4.js</code> の3ファイルをすべてアップロードしてください。
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (currentView === "home") renderHome(root);
+    else if (currentView === "quiz") renderQuiz(root);
+    else if (currentView === "result") renderResult(root);
+    else if (currentView === "hof") renderHof(root);
+    else if (currentView === "settings") renderSettings(root);
+  }
+
+  function renderHome(root) {
+    const ov = computeOverallStats();
+    let html = "";
+
+    // Missing file partial warning check
+    if (BANK.length < 208) {
+      html += `<div class="banner banner-alert">
+        <div><strong>一部のデータファイルが未読込です（現在 ${BANK.length}問）。</strong><br>
+        <code>data_p1_2.js</code> と <code>data_p3_35_4.js</code> の両方が同じフォルダにあるか確認してください。</div>
+      </div>`;
+    }
+
+    // Auto-save Resume Banners
+    if (state.activeSession && state.activeSession.items.length > 0) {
+      const done = state.activeSession.items.filter(it => it.choice !== null && it.conf && (it.conf !== "O" || it.l2Sel.length > 0)).length;
+      const tot = state.activeSession.items.length;
+      html += `
+        <div class="banner banner-resume">
+          <div>
+            <div style="font-weight:800; color:#1e40af;">▶ 前回の途中データがあります（自動保存済）</div>
+            <div class="muted">${escHtml(state.activeSession.title)}（入力済 ${done}/${tot}問）</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="btnResume">続きから再開</button>
+            <button class="btn btn-outline btn-sm" id="btnDiscardSess">破棄</button>
+          </div>
+        </div>`;
+    }
+
+    if (state.lastResult) {
+      const r = state.lastResult;
+      html += `
+        <div class="banner banner-result">
+          <div>
+            <div style="font-weight:800; color:#15803d;">📋 前回の採点結果・裏解答を保持中</div>
+            <div class="muted">${escHtml(r.title)}｜素点 ${r.rawCorrect}/${r.total}・完全〇 ${r.trueCorrect}/${r.total}</div>
+          </div>
+          <button class="btn btn-success btn-sm" id="btnOpenLastRes">裏解答を見直す</button>
+        </div>`;
+    }
+
+    // Overall Progress Card
+    html += `
+      <div class="card">
+        <div class="section-title">
+          <span>📈 総合マスター進捗</span>
+          <span class="badge b-blue">${state.settings.gradTarget}回連続 完全〇で卒業</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">殿堂入り（卒業）</div>
+            <div class="kpi-val">${ov.grad}<span style="font-size:0.8rem;color:#64748b;">/${ov.total}</span></div>
+            <div class="kpi-sub">達成率 ${ov.gradPct}%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">累計 完全〇率</div>
+            <div class="kpi-val">${ov.perfectPct === null ? "-" : ov.perfectPct + "%"}</div>
+            <div class="kpi-sub">延べ ${ov.attempts}回答</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">〇誤答・関門落</div>
+            <div class="kpi-val" style="color:${ov.dangerCount > 0 ? '#b91c1c' : '#15803d'}">${ov.dangerCount}問</div>
+            <div class="kpi-sub">最優先リベンジ</div>
+          </div>
+        </div>
+        <div class="pbar-wrap"><div class="pbar-fill" style="width:${ov.gradPct}%"></div></div>
+      </div>`;
+
+    // Main Modes Card
+    html += `
+      <div class="card">
+        <div class="section-title"><span>🎯 クイック実戦演習</span></div>
+        <div class="toggle-row" style="padding-top:0; margin-bottom:10px;">
+          <div>
+            <strong>ランダム出題にPhase 4を含める</strong>
+            <div class="muted">最新GL・略語・症候臨床（1/19〜ON推奨）</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chkIncludeP4" ${state.settings.includeP4InRandom ? "checked" : ""}>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="btn btn-primary" style="flex:1;" id="btnRand50">🎲 統合ランダム50問（未卒業優先）</button>
+          <button class="btn btn-outline" id="btnRand20">20問</button>
+        </div>
+        <button class="btn btn-danger-soft btn-block" id="btnDanger">
+          🚨 〇誤答・第2関門落ち リベンジ演習（現在 ${ov.dangerCount}問）
+        </button>
+      </div>`;
+
+    // 7-Category Proficiency Dashboard
+    html += `
+      <div class="card">
+        <div class="section-title">
+          <span>📊 7分野別 習熟度ダッシュボード</span>
+          <span class="muted">完全〇率70%未満を赤強調</span>
+        </div>
+        <div class="cat-list">`;
+    CATEGORIES.forEach(c => {
+      const cs = computeCatStats(c.id);
+      const isWeak = cs.perfectPct !== null && cs.perfectPct < 70;
+      const isStrong = cs.perfectPct !== null && cs.perfectPct >= 85;
+      const rowCls = isWeak ? "cat-row cat-weak" : (isStrong ? "cat-row cat-strong" : "cat-row");
+      let statusBadge = `<span class="badge b-slate">未着手</span>`;
+      if (isWeak) statusBadge = `<span class="badge b-red">⚠ 要強化</span>`;
+      else if (isStrong) statusBadge = `<span class="badge b-green">安定</span>`;
+      else if (cs.perfectPct !== null) statusBadge = `<span class="badge b-amber">定着中</span>`;
+
+      html += `
+        <div class="${rowCls}">
+          <div class="cat-head">
+            <div>
+              <div class="cat-name">${escHtml(c.name)}</div>
+              <div class="muted" style="font-size:0.74rem;">${escHtml(c.desc)}</div>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="cat-metrics">
+            <span>卒業率：<strong>${cs.grad}/${cs.total}問 (${cs.gradPct}%)</strong></span>
+            <span>完全〇率：<strong style="color:${isWeak ? '#b91c1c' : '#1e293b'}">${cs.perfectPct === null ? "—" : cs.perfectPct + "%"}</strong>（${cs.perfect}/${cs.attempts}）</span>
+          </div>
+          <div class="pbar-wrap"><div class="pbar-fill ${isWeak ? 'danger' : ''}" style="width:${cs.gradPct}%"></div></div>
+          <div class="cat-actions">
+            <button class="btn btn-primary btn-sm" data-cat-ungrad="${c.id}">未卒業を解く（${cs.ungrad}問）</button>
+            <button class="btn btn-outline btn-sm" data-cat-all="${c.id}">全${cs.total}問</button>
+          </div>
+        </div>`;
+    });
+    html += `</div></div>`;
+
+    // Phase Selector
+    html += `
+      <div class="card">
+        <div class="section-title"><span>📚 Phase別 演習コース（攻略本PDF対応）</span></div>
+        <div class="phase-grid">`;
+    PHASES.forEach(p => {
+      const ps = computePhaseStats(p.id);
+      if (p.optional && ps.total === 0) return;
+      html += `
+        <div class="phase-card ${p.isP4 ? 'p4-card' : ''}">
+          <div class="phase-head">
+            <div class="phase-title">${escHtml(p.title)}</div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              ${p.badge ? `<span class="badge b-amber">${escHtml(p.badge)}</span>` : ""}
+              <span class="badge b-slate">${ps.grad}/${ps.total} 卒業</span>
+            </div>
+          </div>
+          <div class="phase-desc">${escHtml(p.desc)}</div>
+          <div class="pbar-wrap" style="margin-bottom:8px;"><div class="pbar-fill" style="width:${ps.gradPct}%"></div></div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" data-p-ungrad="${p.id}">未卒業のみ（${ps.ungrad}問）</button>
+            <button class="btn btn-outline btn-sm" data-p-all="${p.id}">全${ps.total}問</button>
+          </div>
+        </div>`;
+    });
+    html += `</div></div>`;
+
+    // Utility Navigation
+    html += `
+      <div class="btn-row">
+        <button class="btn btn-outline" style="flex:1;" id="btnGoHof">🏆 殿堂入り管理（${ov.grad}問）</button>
+        <button class="btn btn-outline" style="flex:1;" id="btnGoSettings">⚙️ 設定・バックアップ</button>
+      </div>`;
+
+    root.innerHTML = html;
+
+    // Bind events
+    const elResume = document.getElementById("btnResume");
+    if (elResume) elResume.onclick = () => { currentView = "quiz"; render(); };
+    const elDiscard = document.getElementById("btnDiscardSess");
+    if (elDiscard) elDiscard.onclick = () => {
+      if (confirm("途中保存されている回答データを破棄してよろしいですか？")) {
+        state.activeSession = null;
+        saveState(true);
+        render();
+      }
+    };
+    const elLastRes = document.getElementById("btnOpenLastRes");
+    if (elLastRes) elLastRes.onclick = () => { currentView = "result"; render(); };
+
+    document.getElementById("chkIncludeP4").onchange = (e) => {
+      state.settings.includeP4InRandom = e.target.checked;
+      saveState(true);
+    };
+    document.getElementById("btnRand50").onclick = () => startRandomQuiz(50);
+    document.getElementById("btnRand20").onclick = () => startRandomQuiz(20);
+    document.getElementById("btnDanger").onclick = () => startDangerQuiz();
+
+    root.querySelectorAll("[data-cat-ungrad]").forEach(btn => {
+      btn.onclick = () => startCategoryQuiz(Number(btn.dataset.catUngrad), true);
+    });
+    root.querySelectorAll("[data-cat-all]").forEach(btn => {
+      btn.onclick = () => startCategoryQuiz(Number(btn.dataset.catAll), false);
+    });
+    root.querySelectorAll("[data-p-ungrad]").forEach(btn => {
+      btn.onclick = () => startPhaseQuiz(btn.dataset.pUngrad, true);
+    });
+    root.querySelectorAll("[data-p-all]").forEach(btn => {
+      btn.onclick = () => startPhaseQuiz(btn.dataset.pAll, false);
+    });
+
+    document.getElementById("btnGoHof").onclick = () => { currentView = "hof"; render(); window.scrollTo(0, 0); };
+    document.getElementById("btnGoSettings").onclick = () => { currentView = "settings"; render(); window.scrollTo(0, 0); };
+  }
+
+  function renderQuiz(root) {
+    const sess = state.activeSession;
+    if (!sess) { currentView = "home"; render(); return; }
+
+    const tot = sess.items.length;
+    const done = sess.items.filter(it => it.choice !== null && it.conf && (it.conf !== "O" || it.l2Sel.length > 0)).length;
+
+    let html = `
+      <div class="quiz-bar">
+        <div>
+          <div style="font-weight:800; font-size:0.86rem;">${escHtml(sess.title)}</div>
+          <div class="muted" id="quizProgressTxt">入力完了：<strong>${done} / ${tot}問</strong>（1タップ自動保存中）</div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnPauseHome">一時中断（保存済）</button>
+      </div>`;
+
+    sess.items.forEach((it, idx) => {
+      const q = BANK_MAP[it.qid];
+      if (!q) return;
+      const m = getM(q.id);
+      const isDone = (it.choice !== null && it.conf && (it.conf !== "O" || it.l2Sel.length > 0));
+      html += `
+        <div class="q-card ${isDone ? 'q-complete' : ''}" id="qcard-${idx}">
+          <div class="q-meta">
+            <span class="q-num">第${idx + 1}問</span>
+            <span class="badge b-slate">${escHtml(q.id)}</span>
+            <span class="badge b-blue">P${escHtml(q.phase)}</span>
+            <span class="badge b-slate">${escHtml(getCatName(q.cat).split(" ")[1])}</span>
+            ${m.streak > 0 ? `<span class="badge b-green">連続〇 ${m.streak}/${state.settings.gradTarget}</span>` : ""}
+            ${m.dangerFlag ? `<span class="badge b-red">⚠ 要リベンジ</span>` : ""}
+          </div>
+          <div class="q-text">${escHtml(q.q)}</div>
+          <div class="choices">`;
+
+      it.cOrder.forEach((origIdx, dispIdx) => {
+        const sel = (it.choice === origIdx);
+        html += `
+            <button type="button" class="choice-btn ${sel ? 'selected' : ''}" data-qidx="${idx}" data-cval="${origIdx}">
+              <span class="choice-idx">${dispIdx + 1}</span>
+              <span>${escHtml(q.choices[origIdx])}</span>
+            </button>`;
+      });
+
+      html += `</div>
+          <div class="conf-label">確信度を選択（他3肢を言葉で否定できなければ必ず△）</div>
+          <div class="conf-group">
+            <button type="button" class="conf-btn ${it.conf === 'O' ? 'sel-O' : ''}" data-qidx="${idx}" data-conf="O">〇 確信あり</button>
+            <button type="button" class="conf-btn ${it.conf === 'T' ? 'sel-T' : ''}" data-qidx="${idx}" data-conf="T">△ 曖昧</button>
+            <button type="button" class="conf-btn ${it.conf === 'X' ? 'sel-X' : ''}" data-qidx="${idx}" data-conf="X">✕ 勘・不明</button>
+          </div>`;
+
+      // Case A: Level 2 inline ONLY when O is selected
+      if (it.conf === "O") {
+        html += `
+          <div class="l2-box">
+            <div class="l2-head">🔒 【〇認定 第2関門】完全一致で「完全〇」認定（1つでも誤ると〇却下）</div>
+            <div class="l2-q">${escHtml(q.l2q)}</div>
+            <div class="l2-opts">`;
+        it.l2Order.forEach((origL2) => {
+          const checked = it.l2Sel.includes(origL2);
+          html += `
+              <label class="l2-opt ${checked ? 'checked' : ''}">
+                <input type="checkbox" data-qidx="${idx}" data-l2val="${origL2}" ${checked ? "checked" : ""}>
+                <span>${escHtml(q.l2opts[origL2])}</span>
+              </label>`;
+        });
+        html += `</div></div>`;
+      }
+      html += `</div>`;
+    });
+
+    html += `
+      <div class="card" style="text-align:center;">
+        <div class="muted" style="margin-bottom:10px;">採点ボタンを押すまで正解・裏解答はロックされています。</div>
+        <button class="btn btn-primary btn-block" style="padding:14px; font-size:1rem;" id="btnGrade">採点して裏解答を開く</button>
+      </div>`;
+
+    root.innerHTML = html;
+
+    document.getElementById("btnPauseHome").onclick = () => {
+      saveState(false);
+      currentView = "home";
+      render();
+      window.scrollTo(0, 0);
+    };
+
+    document.getElementById("btnGrade").onclick = () => gradeActiveSession();
+
+    // Event delegation on root for crisp fast taps without full-page flicker!
+    root.onclick = (e) => {
+      const cbtn = e.target.closest(".choice-btn");
+      if (cbtn) {
+        const qidx = Number(cbtn.dataset.qidx);
+        const cval = Number(cbtn.dataset.cval);
+        sess.items[qidx].choice = cval;
+        saveState(true);
+        rerenderSingleCard(qidx);
+        return;
+      }
+      const confBtn = e.target.closest(".conf-btn");
+      if (confBtn) {
+        const qidx = Number(confBtn.dataset.qidx);
+        const conf = confBtn.dataset.conf;
+        sess.items[qidx].conf = conf;
+        if (conf !== "O") sess.items[qidx].l2Sel = [];
+        saveState(true);
+        rerenderSingleCard(qidx);
+        return;
+      }
+    };
+
+    root.onchange = (e) => {
+      const inp = e.target;
+      if (inp && inp.matches('input[type="checkbox"][data-l2val]')) {
+        const qidx = Number(inp.dataset.qidx);
+        const val = Number(inp.dataset.l2val);
+        const arr = sess.items[qidx].l2Sel;
+        if (inp.checked) {
+          if (!arr.includes(val)) arr.push(val);
+        } else {
+          const pos = arr.indexOf(val);
+          if (pos >= 0) arr.splice(pos, 1);
+        }
+        saveState(true);
+        inp.closest(".l2-opt").classList.toggle("checked", inp.checked);
+        updateQuizProgressUI(qidx);
+      }
+    };
+  }
+
+  function rerenderSingleCard(idx) {
+    const sess = state.activeSession;
+    if (!sess) return;
+    const it = sess.items[idx];
+    const q = BANK_MAP[it.qid];
+    const m = getM(q.id);
+    const isDone = (it.choice !== null && it.conf && (it.conf !== "O" || it.l2Sel.length > 0));
+
+    const card = document.getElementById(`qcard-${idx}`);
+    if (!card) return;
+    card.className = `q-card ${isDone ? 'q-complete' : ''}`;
+
+    let inner = `
+      <div class="q-meta">
+        <span class="q-num">第${idx + 1}問</span>
+        <span class="badge b-slate">${escHtml(q.id)}</span>
+        <span class="badge b-blue">P${escHtml(q.phase)}</span>
+        <span class="badge b-slate">${escHtml(getCatName(q.cat).split(" ")[1])}</span>
+        ${m.streak > 0 ? `<span class="badge b-green">連続〇 ${m.streak}/${state.settings.gradTarget}</span>` : ""}
+        ${m.dangerFlag ? `<span class="badge b-red">⚠ 要リベンジ</span>` : ""}
+      </div>
+      <div class="q-text">${escHtml(q.q)}</div>
+      <div class="choices">`;
+    it.cOrder.forEach((origIdx, dispIdx) => {
+      const sel = (it.choice === origIdx);
+      inner += `
+        <button type="button" class="choice-btn ${sel ? 'selected' : ''}" data-qidx="${idx}" data-cval="${origIdx}">
+          <span class="choice-idx">${dispIdx + 1}</span>
+          <span>${escHtml(q.choices[origIdx])}</span>
+        </button>`;
+    });
+    inner += `</div>
+      <div class="conf-label">確信度を選択（他3肢を言葉で否定できなければ必ず△）</div>
+      <div class="conf-group">
+        <button type="button" class="conf-btn ${it.conf === 'O' ? 'sel-O' : ''}" data-qidx="${idx}" data-conf="O">〇 確信あり</button>
+        <button type="button" class="conf-btn ${it.conf === 'T' ? 'sel-T' : ''}" data-qidx="${idx}" data-conf="T">△ 曖昧</button>
+        <button type="button" class="conf-btn ${it.conf === 'X' ? 'sel-X' : ''}" data-qidx="${idx}" data-conf="X">✕ 勘・不明</button>
+      </div>`;
+
+    if (it.conf === "O") {
+      inner += `
+        <div class="l2-box">
+          <div class="l2-head">🔒 【〇認定 第2関門】完全一致で「完全〇」認定（1つでも誤ると〇却下）</div>
+          <div class="l2-q">${escHtml(q.l2q)}</div>
+          <div class="l2-opts">`;
+      it.l2Order.forEach((origL2) => {
+        const checked = it.l2Sel.includes(origL2);
+        inner += `
+            <label class="l2-opt ${checked ? 'checked' : ''}">
+              <input type="checkbox" data-qidx="${idx}" data-l2val="${origL2}" ${checked ? "checked" : ""}>
+              <span>${escHtml(q.l2opts[origL2])}</span>
+            </label>`;
+      });
+      inner += `</div></div>`;
+    }
+    card.innerHTML = inner;
+    updateQuizProgressUI(idx);
+  }
+
+  function updateQuizProgressUI(idx) {
+    const sess = state.activeSession;
+    if (!sess) return;
+    const it = sess.items[idx];
+    const isDone = (it.choice !== null && it.conf && (it.conf !== "O" || it.l2Sel.length > 0));
+    const card = document.getElementById(`qcard-${idx}`);
+    if (card) card.classList.toggle("q-complete", isDone);
+
+    const tot = sess.items.length;
+    const done = sess.items.filter(x => x.choice !== null && x.conf && (x.conf !== "O" || x.l2Sel.length > 0)).length;
+    const pTxt = document.getElementById("quizProgressTxt");
+    if (pTxt) pTxt.innerHTML = `入力完了：<strong>${done} / ${tot}問</strong>（1タップ自動保存中）`;
+  }
+
+  function renderResult(root) {
+    root.onclick = null;
+    root.onchange = null;
+    const res = state.lastResult;
+    if (!res) { currentView = "home"; render(); return; }
+
+    const rawPct = Math.round((res.rawCorrect / res.total) * 100);
+    const truePct = Math.round((res.trueCorrect / res.total) * 100);
+    const oHitPct = res.oCount ? Math.round((res.trueCorrect / res.oCount) * 100) : 0;
+
+    // Session category breakdown
+    const catMap = {};
+    res.records.forEach(r => {
+      if (!catMap[r.cat]) catMap[r.cat] = { tot: 0, raw: 0, perf: 0, omiss: 0, l2fail: 0 };
+      catMap[r.cat].tot++;
+      if (r.mainOk) catMap[r.cat].raw++;
+      if (r.status === "perfect") catMap[r.cat].perf++;
+      if (r.status === "omiss") catMap[r.cat].omiss++;
+      if (r.status === "l2fail") catMap[r.cat].l2fail++;
+    });
+
+    let html = `
+      <div class="card">
+        <div class="section-title">
+          <span>📊 採点結果レポート</span>
+          <span class="muted">${escHtml(res.dateStr)}</span>
+        </div>
+        <div style="font-weight:700; font-size:0.86rem; margin-bottom:10px;">${escHtml(res.title)}</div>
+
+        <div class="result-summary-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">素点</div>
+            <div class="kpi-val">${res.rawCorrect}/${res.total}</div>
+            <div class="kpi-sub">${rawPct}%</div>
+          </div>
+          <div class="kpi-box" style="border-color:#93c5fd; background:#eff6ff;">
+            <div class="kpi-label">実質点(完全〇)</div>
+            <div class="kpi-val" style="color:#1d4ed8;">${res.trueCorrect}/${res.total}</div>
+            <div class="kpi-sub">${truePct}%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">〇的中率</div>
+            <div class="kpi-val" style="color:${oHitPct >= 85 ? '#15803d' : '#b91c1c'}">${res.oCount ? oHitPct + "%" : "—"}</div>
+            <div class="kpi-sub">${res.trueCorrect}/${res.oCount}（第2関門含）</div>
+          </div>
+        </div>
+
+        <div class="res-pill-row">
+          <span class="badge b-green">✅ 完全〇：${res.trueCorrect}</span>
+          <span class="badge b-purple">🔒 第2関門落：${res.l2FailCount}</span>
+          <span class="badge b-red">🚨 〇誤答：${res.oMissCount}</span>
+          <span class="badge b-amber">△✕半定着：${res.halfCount}</span>
+          <span class="badge b-slate">△✕誤答：${res.missCount}</span>
+          <span class="badge b-blue">🏆 新規卒業：${res.newlyGraduated}</span>
+        </div>
+
+        ${res.sameDayNotice > 0 ? `<div class="muted" style="margin-bottom:8px; color:#b45309;">※ 本日2回目以上の連続完全〇が${res.sameDayNotice}問含まれます（長期定着のため別日での再確認も推奨）。</div>` : ""}
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-success" style="flex:1;" id="btnCopyLine">📋 LINE報告テキストをコピー</button>
+          <button class="btn btn-primary" id="btnBackHome">ホームへ</button>
+        </div>
+
+        <table class="mini-table">
+          <thead><tr><th>分野</th><th>素点</th><th>完全〇</th><th>〇誤/関門落</th></tr></thead>
+          <tbody>`;
+    CATEGORIES.forEach(c => {
+      const s = catMap[c.id];
+      if (!s) return;
+      html += `<tr>
+        <td>${escHtml(c.name.split(" ")[1])}</td>
+        <td>${s.raw}/${s.tot}</td>
+        <td><strong>${s.perf}/${s.tot}</strong></td>
+        <td style="color:${(s.omiss + s.l2fail) > 0 ? '#b91c1c' : '#64748b'}">${s.omiss} / ${s.l2fail}</td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>`;
+
+    // Filter & Review list
+    const filtered = res.records.filter(r => {
+      if (resultFilter === "danger") return r.status === "omiss" || r.status === "l2fail";
+      if (resultFilter === "review") return r.status !== "perfect";
+      if (resultFilter === "perfect") return r.status === "perfect";
+      return true;
+    });
+
+    html += `
+      <div class="card">
+        <div class="section-title">
+          <span>🔓 裏解答・詳細解説（${filtered.length}問表示）</span>
+          <button class="btn btn-outline btn-sm" id="btnToggleAllExp">${expandAllExp ? "すべて閉じる" : "すべて開く"}</button>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn ${resultFilter==='all'?'active':''}" data-rf="all">すべて(${res.total})</button>
+          <button class="filter-btn ${resultFilter==='danger'?'active':''}" data-rf="danger">🚨〇誤・関門落(${res.oMissCount+res.l2FailCount})</button>
+          <button class="filter-btn ${resultFilter==='review'?'active':''}" data-rf="review">⚠要復習(${res.total-res.trueCorrect})</button>
+          <button class="filter-btn ${resultFilter==='perfect'?'active':''}" data-rf="perfect">✅完全〇(${res.trueCorrect})</button>
+        </div>`;
+
+    filtered.forEach(r => {
+      const q = BANK_MAP[r.qid];
+      if (!q) return;
+      const confJP = r.conf === "O" ? "〇" : (r.conf === "T" ? "△" : "✕");
+      let stBadge = "";
+      if (r.status === "perfect") stBadge = `<span class="badge b-green">✅ 完全〇（連続 ${r.newStreak}/${state.settings.gradTarget}${r.newlyGraduated ? " 🏆卒業!" : ""}）</span>`;
+      else if (r.status === "l2fail") stBadge = `<span class="badge b-purple">🔒 〇却下（本問正解だが第2関門で不合格 → 連続0リセット）</span>`;
+      else if (r.status === "omiss") stBadge = `<span class="badge b-red">🚨 〇誤答（誤記憶アラート → 連続0リセット）</span>`;
+      else if (r.status === "half") stBadge = `<span class="badge b-amber">△✕半定着（正解だが確信不足 → 要復習）</span>`;
+      else stBadge = `<span class="badge b-slate">△✕誤答（要復習）</span>`;
+
+      html += `
+        <div class="rev-card st-${r.status}">
+          <div class="q-meta">
+            <span class="q-num">第${r.num}問</span>
+            <span class="badge b-slate">${escHtml(q.id)}</span>
+            <span class="badge b-blue">P${escHtml(q.phase)}</span>
+            ${stBadge}
+          </div>
+          <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">${escHtml(q.q)}</div>
+          <div style="font-size:0.82rem; margin-bottom:6px;">
+            あなたの解答（${confJP}）：<strong style="color:${r.mainOk ? '#15803d' : '#b91c1c'}">${escHtml(q.choices[r.choice])}</strong><br>
+            正答：<strong style="color:#15803d;">${escHtml(q.choices[q.ans])}</strong>
+          </div>
+          <button class="btn btn-outline btn-sm" data-exp-toggle="exp-${r.num}">裏解答・第2関門の解説を開く/閉じる</button>
+          <div class="exp-body ${expandAllExp ? '' : 'hidden'}" id="exp-${r.num}">
+            <div class="exp-box">${escHtml(q.exp)}</div>
+            <div class="l2-review">
+              <strong>🔒 第2関門（理解度チェック）：${escHtml(q.l2q)}</strong><br>
+              <div style="margin-top:4px;">`;
+      q.l2opts.forEach((optTxt, oi) => {
+        const isAns = q.l2ans.includes(oi);
+        const isPicked = (r.l2Sel || []).includes(oi);
+        const mark = isAns ? "✅ 正解項目" : "— 誤り項目";
+        const userTag = r.conf === "O" ? (isPicked ? "【選択済】" : "【未選択】") : "";
+        const wrongPick = (r.conf === "O" && isAns !== isPicked);
+        html += `<div style="margin:2px 0; ${wrongPick ? 'color:#b91c1c; font-weight:700;' : ''}">${mark}：${escHtml(optTxt)} ${userTag}</div>`;
+      });
+      html += `</div></div></div></div>`;
+    });
+
+    html += `</div>`;
+    root.innerHTML = html;
+
+    document.getElementById("btnCopyLine").onclick = () => copyText(buildLineReport(res), "LINE報告テキストをコピーしました！");
+    document.getElementById("btnBackHome").onclick = () => { currentView = "home"; render(); window.scrollTo(0, 0); };
+    document.getElementById("btnToggleAllExp").onclick = () => { expandAllExp = !expandAllExp; render(); };
+
+    root.querySelectorAll("[data-rf]").forEach(btn => {
+      btn.onclick = () => { resultFilter = btn.dataset.rf; render(); };
+    });
+    root.querySelectorAll("[data-exp-toggle]").forEach(btn => {
+      btn.onclick = () => {
+        const el = document.getElementById(btn.dataset.expToggle);
+        if (el) el.classList.toggle("hidden");
+      };
+    });
+  }
+
+  function renderHof(root) {
+    root.onclick = null;
+    root.onchange = null;
+    const grads = BANK.filter(q => isGraduated(q.id));
+    let html = `
+      <div class="card">
+        <div class="section-title">
+          <span>🏆 殿堂入り（卒業済み）問題一覧（${grads.length}/${BANK.length}問）</span>
+          <button class="btn btn-outline btn-sm" id="btnBackHome">ホームへ</button>
+        </div>
+        <div class="muted" style="margin-bottom:10px;">
+          ${state.settings.gradTarget}回連続で「完全〇（本問正解＋第2関門突破）」を達成した問題です。「卒業解除」を押すと再び未卒業リストへ戻せます。
+        </div>`;
+
+    if (grads.length === 0) {
+      html += `<div style="padding:18px; text-align:center; color:#64748b;">まだ卒業済みの問題はありません。2回連続の完全〇を目指しましょう！</div>`;
+    } else {
+      grads.forEach(q => {
+        const m = getM(q.id);
+        html += `
+          <div style="border-bottom:1px solid var(--border); padding:9px 0; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <span class="badge b-blue">P${escHtml(q.phase)}</span>
+              <span class="badge b-slate">${escHtml(q.id)}</span>
+              <span class="badge b-green">連続〇 ${m.streak}回（最終:${escHtml(m.lastDate)}）</span>
+              <div style="font-size:0.84rem; font-weight:700; margin-top:3px;">${escHtml(q.q.slice(0, 62))}${q.q.length > 62 ? "…" : ""}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" data-ungrad="${escHtml(q.id)}">卒業解除</button>
+          </div>`;
+      });
+    }
+    html += `</div>`;
+    root.innerHTML = html;
+
+    document.getElementById("btnBackHome").onclick = () => { currentView = "home"; render(); window.scrollTo(0, 0); };
+    root.querySelectorAll("[data-ungrad]").forEach(btn => {
+      btn.onclick = () => {
+        const qid = btn.dataset.ungrad;
+        if (state.mastery[qid]) {
+          state.mastery[qid].streak = 0;
+          saveState(true);
+          showToast(`${qid} の卒業を解除しました`);
+          render();
+        }
+      };
+    });
+  }
+
+  function renderSettings(root) {
+    root.onclick = null;
+    root.onchange = null;
+    const code = exportBackupCode();
+
+    let html = `
+      <div class="card">
+        <div class="section-title">
+          <span>⚙️ アプリ設定</span>
+          <button class="btn btn-outline btn-sm" id="btnBackHome">ホームへ</button>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>殿堂入り（卒業）の連続完全〇回数</strong>
+            <div class="muted">初期設定は2回連続（推奨）。より厳格にする場合は3回へ変更可能</div>
+          </div>
+          <select id="selGradTarget" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-weight:700;">
+            <option value="2" ${state.settings.gradTarget === 2 ? "selected" : ""}>2回連続（推奨）</option>
+            <option value="3" ${state.settings.gradTarget === 3 ? "selected" : ""}>3回連続（厳格）</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>選択肢・第2関門の自動シャッフル</strong>
+            <div class="muted">位置暗記を防ぐためON推奨</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chkShuffle" ${state.settings.shuffle ? "checked" : ""}>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>💾 進捗バックアップ（iPhoneデータ消去保険）</span></div>
+        <div class="muted">
+          Safariの7日間データ自動消去や機種変更に備え、週1回このセーブコードをLINE等へメモ保存しておくと10秒で復元できます。
+        </div>
+        <textarea class="code-box" id="taExport" readonly>${escHtml(code)}</textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary btn-sm" id="btnCopyBackup">セーブコードをコピー</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+        <div style="font-weight:800; font-size:0.86rem;">セーブコードから復元</div>
+        <textarea class="code-box" id="taImport" placeholder="ここに保存しておいたセーブコードを貼り付けて「復元する」を押してください"></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-warn btn-sm" id="btnImportBackup">このコードから復元する</button>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#fecaca;">
+        <div class="section-title" style="color:#b91c1c;"><span>⚠ データの初期化</span></div>
+        <div class="muted" style="margin-bottom:10px;">すべての連続〇記録・卒業履歴・7分野統計をリセットします（元に戻せません）。</div>
+        <button class="btn btn-danger-soft btn-sm" id="btnResetAll">全学習履歴を初期化する</button>
+      </div>`;
+
+    root.innerHTML = html;
+
+    document.getElementById("btnBackHome").onclick = () => { currentView = "home"; render(); window.scrollTo(0, 0); };
+    document.getElementById("selGradTarget").onchange = (e) => {
+      state.settings.gradTarget = Number(e.target.value);
+      saveState(false);
+    };
+    document.getElementById("chkShuffle").onchange = (e) => {
+      state.settings.shuffle = e.target.checked;
+      saveState(false);
+    };
+    document.getElementById("btnCopyBackup").onclick = () => copyText(code, "セーブコードをコピーしました！");
+    document.getElementById("btnImportBackup").onclick = () => {
+      const val = document.getElementById("taImport").value;
+      if (!val.trim()) { showToast("セーブコードを貼り付けてください"); return; }
+      if (confirm("現在の進捗を貼り付けたセーブコードの内容で上書き復元しますか？")) {
+        importBackupCode(val);
+      }
+    };
+    document.getElementById("btnResetAll").onclick = () => {
+      if (confirm("本当にすべての学習履歴を初期化しますか？（セーブコードの控えは取りましたか？）")) {
+        if (confirm("最終確認：全データを消去します。よろしいですか？")) {
+          state = defaultState();
+          saveState(true);
+          showToast("全学習履歴を初期化しました");
+          currentView = "home";
+          render();
+        }
+      }
+    };
+  }
+
+  // Initial boot
+  render();
+})();
+</script>
+</body>
+</html>
