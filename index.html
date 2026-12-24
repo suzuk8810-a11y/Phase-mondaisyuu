@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>第35回 鍼灸国試 統合マスター問題集 Ver.2</title>
+<title>第35回 鍼灸国試 統合マスター問題集 Ver.2.2</title>
 <style>
 :root {
   --bg: #f4f6f9;
@@ -91,6 +91,7 @@ main {
   font-weight: 800;
   margin: 0 0 10px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -173,6 +174,16 @@ main {
 .banner-resume { background: #eff6ff; border-color: #60a5fa; }
 .banner-result { background: #f0fdf4; border-color: #4ade80; }
 .banner-alert { background: var(--danger-soft); border-color: #f87171; color: var(--danger); }
+
+.info-strip {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  color: #334155;
+  margin-bottom: 10px;
+}
 
 /* Badges */
 .badge {
@@ -482,13 +493,15 @@ input:checked + .slider:before { transform: translateX(20px); }
   pointer-events: none;
   transition: opacity 0.25s ease;
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  max-width: 92vw;
+  text-align: center;
 }
 .toast.show { opacity: 1; }
 
 /* Backup textarea */
 textarea.code-box {
   width: 100%;
-  min-height: 92px;
+  min-height: 88px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.76rem;
   border: 1px solid #cbd5e1;
@@ -512,8 +525,8 @@ textarea.code-box {
 <header class="app-header">
   <div class="header-inner">
     <div>
-      <div class="app-title">第35回 鍼灸国試 統合マスター Ver.2</div>
-      <div class="app-sub">7分野習熟度・〇限定第2関門・自動保存・2回連続卒業</div>
+      <div class="app-title">第35回 鍼灸国試 統合マスター Ver.2.2</div>
+      <div class="app-sub">7分野習熟度・〇限定第2関門・突発10問・短縮コード対応</div>
     </div>
     <div class="countdown-badge" id="countdownBadge">計算中...</div>
   </div>
@@ -535,9 +548,13 @@ textarea.code-box {
 (function() {
   "use strict";
 
+  // Ver.2.0と完全同一キーを維持（上書き更新しても既存進捗は1問も消えない）
   const STORAGE_KEY = "kokushi35_master_v2_data";
   const EXAM_DATE = new Date("2027-02-28T09:00:00+09:00");
   const P4_RECOMMEND_DATE = new Date("2027-01-19T00:00:00+09:00");
+  const DATE_EPOCH_UTC = Date.UTC(2026, 10, 1); // 2026-11-01
+  const STATUS_TO_CODE = { "": 0, "perfect": 1, "l2fail": 2, "omiss": 3, "half": 4, "miss": 5 };
+  const CODE_TO_STATUS = ["", "perfect", "l2fail", "omiss", "half", "miss"];
 
   const CATEGORIES = [
     { id: 1, name: "1. 基礎医学（要所）", desc: "自律神経・ホルモン・神経伝導・痛覚生理・主要筋と支配神経" },
@@ -552,7 +569,7 @@ textarea.code-box {
   const PHASES = [
     { id: "1", title: "Phase 1：緊急止血＆〇基準再建", desc: "対比逆転・はりきゅう理論生理・基礎必須・法規の止血コア" },
     { id: "2", title: "Phase 2：高ROI 3ブロック＆午後底上げ", desc: "経絡経穴精鋭・東洋臨床弁証・リハ/臨床・はりきゅう実戦" },
-    { id: "3", title: "Phase 3：第32回 午後 要復習40問", desc: "再学習テキスト（Part 1〜3）と1対1で完全連動" },
+    { id: "3", title: "Phase 3：第32回 午後 要復習40問", desc: "Phase 3 攻略本（Part 1〜3）と1対1で完全連動" },
     { id: "3.5", title: "Phase 3.5：弱点補強パック（厳選28問）", desc: "年度またぎ再発コア・疾患→筋→穴3段変換・東洋概論対比" },
     { id: "4", title: "Phase 4：最新アップデート＆難化検証", desc: "欧文略語・JSH2025/統計/定期接種・2026症候臨床・スポーツ障害", badge: "1/19〜推奨", isP4: true },
     { id: "5", title: "Phase 5：改変再テスト＆最終調整", desc: "2月直前期の最終弱点・改変問題セット", optional: true }
@@ -560,9 +577,12 @@ textarea.code-box {
 
   const BANK = Array.isArray(window.KOKUSHI_BANKS) ? window.KOKUSHI_BANKS : [];
   const BANK_MAP = {};
-  BANK.forEach(q => { BANK_MAP[q.id] = q; });
+  const BANK_INDEX = {};
+  BANK.forEach((q, idx) => {
+    BANK_MAP[q.id] = q;
+    BANK_INDEX[q.id] = idx;
+  });
 
-  // Default state
   function defaultState() {
     const now = new Date();
     return {
@@ -572,7 +592,6 @@ textarea.code-box {
         shuffle: true,
         includeP4InRandom: now >= P4_RECOMMEND_DATE
       },
-      // mastery[qid] = { streak, perfect, attempts, oTries, oMiss, l2Fail, lastDate, lastStatus, dangerFlag }
       mastery: {},
       activeSession: null,
       lastResult: null
@@ -618,7 +637,7 @@ textarea.code-box {
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
   function todayStr() {
@@ -637,6 +656,11 @@ textarea.code-box {
     if (diffDays > 0) el.textContent = `本番(2/28)まであと ${diffDays}日`;
     else if (diffDays === 0) el.textContent = "本日が試験本番！";
     else el.textContent = "第35回 試験終了";
+  }
+
+  function clampInt(v, minV, maxV) {
+    const n = Number(v) || 0;
+    return Math.max(minV, Math.min(maxV, Math.floor(n)));
   }
 
   function getM(qid) {
@@ -672,6 +696,10 @@ textarea.code-box {
     return c ? c.name : `分野${catId}`;
   }
 
+  function isIncludedByP4Toggle(q) {
+    return state.settings.includeP4InRandom || q.phase !== "4";
+  }
+
   // Compute statistics
   function computeOverallStats() {
     let total = BANK.length;
@@ -696,7 +724,8 @@ textarea.code-box {
   }
 
   function computeCatStats(catId) {
-    const list = BANK.filter(q => q.cat === catId);
+    // Phase 4トグルに連動して集計
+    const list = BANK.filter(q => q.cat === catId && isIncludedByP4Toggle(q));
     let total = list.length, grad = 0, attempts = 0, perfect = 0, ungrad = 0;
     list.forEach(q => {
       const m = getM(q.id);
@@ -738,11 +767,11 @@ textarea.code-box {
       const l2Order = state.settings.shuffle ? shuffleArr(l2Idx) : l2Idx;
       return {
         qid: q.id,
-        cOrder: cOrder,     // displayed idx -> original choice idx
-        l2Order: l2Order,   // displayed idx -> original l2opt idx
-        choice: null,       // selected ORIGINAL choice idx
-        conf: null,         // "O" | "T" | "X"
-        l2Sel: []           // array of selected ORIGINAL l2opt indices
+        cOrder: cOrder,
+        l2Order: l2Order,
+        choice: null,
+        conf: null,
+        l2Sel: []
       };
     });
     state.activeSession = {
@@ -758,21 +787,31 @@ textarea.code-box {
 
   function startRandomQuiz(limitCount) {
     const includeP4 = state.settings.includeP4InRandom;
-    let pool = BANK.filter(q => {
-      if (!includeP4 && q.phase === "4") return false;
-      return !isGraduated(q.id);
-    });
+    const pool = BANK.filter(q => isIncludedByP4Toggle(q) && !isGraduated(q.id));
     if (pool.length === 0) {
       showToast("対象範囲の問題はすべて卒業済みです！");
       return;
     }
-    // Prioritize dangerFlag (past O-miss / L2 fail), then unattempted, then remaining
     const danger = shuffleArr(pool.filter(q => getM(q.id).dangerFlag));
     const unattempted = shuffleArr(pool.filter(q => !getM(q.id).dangerFlag && getM(q.id).attempts === 0));
     const others = shuffleArr(pool.filter(q => !getM(q.id).dangerFlag && getM(q.id).attempts > 0));
     const combined = [...danger, ...unattempted, ...others].slice(0, limitCount);
     const label = `全統合ランダム${combined.length}問（${includeP4 ? "Phase 4含む" : "Phase 4除く"}・未卒業優先）`;
     startQuiz(label, shuffleArr(combined));
+  }
+
+  // 指導担当・空き時間の突発確認用：未卒業プールから偏りなく完全ランダム10問抽出
+  function startSpotCheck10() {
+    const includeP4 = state.settings.includeP4InRandom;
+    const pool = BANK.filter(q => isIncludedByP4Toggle(q) && !isGraduated(q.id));
+    if (pool.length === 0) {
+      showToast("対象範囲の問題はすべて殿堂入り（卒業）済みです！");
+      return;
+    }
+    const picked = shuffleArr(pool).slice(0, 10);
+    const scopeTxt = includeP4 ? `全${BANK.length}問` : "P1〜3.5";
+    const label = `⚡ 突発確認ランダム${picked.length}問（${scopeTxt}・殿堂入り除外）`;
+    startQuiz(label, picked);
   }
 
   function startDangerQuiz() {
@@ -785,14 +824,16 @@ textarea.code-box {
   }
 
   function startCategoryQuiz(catId, onlyUngrad) {
-    let pool = BANK.filter(q => q.cat === catId);
+    // Phase 4トグルに連動して出題
+    let pool = BANK.filter(q => q.cat === catId && isIncludedByP4Toggle(q));
     if (onlyUngrad) pool = pool.filter(q => !isGraduated(q.id));
     if (pool.length === 0) {
-      showToast("この分野の未卒業問題はありません！");
+      showToast("この分野の対象問題はありません（すべて卒業済みです！）");
       return;
     }
     const cname = getCatName(catId);
-    const label = `${cname}（${onlyUngrad ? "未卒業のみ" : "全問"}・${pool.length}問）`;
+    const p4Tag = state.settings.includeP4InRandom ? "P4含む" : "P4除く";
+    const label = `${cname}（${onlyUngrad ? "未卒業のみ" : "全問"}・${p4Tag}・${pool.length}問）`;
     startQuiz(label, state.settings.shuffle ? shuffleArr(pool) : pool);
   }
 
@@ -812,7 +853,6 @@ textarea.code-box {
     const sess = state.activeSession;
     if (!sess) return;
 
-    // Validate all answered
     let firstIncompleteIdx = -1;
     let incompleteMsg = "";
     for (let i = 0; i < sess.items.length; i++) {
@@ -848,7 +888,7 @@ textarea.code-box {
     const today = todayStr();
     const records = [];
     let rawCorrect = 0;
-    let trueCorrect = 0; // 完全〇
+    let trueCorrect = 0;
     let oCount = 0;
     let oMissCount = 0;
     let l2FailCount = 0;
@@ -968,6 +1008,7 @@ textarea.code-box {
     const truePct = Math.round((res.trueCorrect / res.total) * 100);
     const oHitPct = res.oCount ? Math.round((res.trueCorrect / res.oCount) * 100) : 0;
     const ov = computeOverallStats();
+    const scopeTxt = state.settings.includeP4InRandom ? "全Phase" : "P1〜3.5";
 
     const oMissIds = res.records.filter(r => r.status === "omiss").map(r => r.qid);
     const l2FailIds = res.records.filter(r => r.status === "l2fail").map(r => r.qid);
@@ -988,7 +1029,7 @@ textarea.code-box {
     if (l2FailIds.length) lines.push(`🔒第2関門落ID：${l2FailIds.join(", ")}`);
     lines.push(`━━━━━━━━━━`);
     lines.push(`■ 全体進捗：卒業 ${ov.grad}/${ov.total}問（${ov.gradPct}%）`);
-    lines.push(`■ 7分野別 卒業率 / 完全〇率：`);
+    lines.push(`■ 7分野別（${scopeTxt}）卒業 / 完全〇率：`);
     CATEGORIES.forEach(c => {
       const cs = computeCatStats(c.id);
       const pTxt = cs.perfectPct === null ? "未" : `${cs.perfectPct}%`;
@@ -998,32 +1039,159 @@ textarea.code-box {
     return lines.join("\n");
   }
 
-  // Backup / Restore Base64
+  // ================= ULTRA-COMPACT BINARY SAVE CODE (Ver.2.2) =================
+  function dateStrToOffset(ds) {
+    if (!ds || typeof ds !== "string") return 0;
+    const parts = ds.split("-");
+    if (parts.length !== 3) return 0;
+    const y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+    if (!y || !m || !d) return 0;
+    const utc = Date.UTC(y, m - 1, d);
+    const diff = Math.floor((utc - DATE_EPOCH_UTC) / 86400000) + 1;
+    return clampInt(diff, 1, 65535);
+  }
+
+  function offsetToDateStr(off) {
+    if (!off || off <= 0) return "";
+    const d = new Date(DATE_EPOCH_UTC + (off - 1) * 86400000);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(d.getUTCDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function bytesToBase64(u8) {
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < u8.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+
+  // Format K35B: [header 4B] + N * [10B per attempted question]
+  // 50問≒680文字 / 全208問≒2,785文字（LINE 10,000文字上限の約1/4）
   function exportBackupCode() {
-    const payload = {
-      v: 2,
-      t: todayStr(),
-      s: state.settings,
-      m: state.mastery
-    };
-    const json = JSON.stringify(payload);
-    return btoa(unescape(encodeURIComponent(json)));
+    const entries = [];
+    BANK.forEach((q, idx) => {
+      const m = state.mastery[q.id];
+      if (!m) return;
+      if ((m.attempts || 0) === 0 && (m.streak || 0) === 0 && !m.dangerFlag) return;
+      entries.push([idx, m]);
+    });
+
+    const u8 = new Uint8Array(4 + entries.length * 10);
+    u8[0] = 3; // binary format v3
+    u8[1] = clampInt(state.settings.gradTarget, 2, 3);
+    u8[2] = state.settings.shuffle ? 1 : 0;
+    u8[3] = state.settings.includeP4InRandom ? 1 : 0;
+
+    let p = 4;
+    for (let i = 0; i < entries.length; i++) {
+      const idx = entries[i][0];
+      const m = entries[i][1];
+      const stCode = STATUS_TO_CODE[m.lastStatus || ""] || 0;
+      const dayOff = dateStrToOffset(m.lastDate);
+
+      u8[p++] = (idx >> 8) & 0xff;
+      u8[p++] = idx & 0xff;
+      u8[p++] = (clampInt(m.streak, 0, 15) << 4) | ((stCode & 0x07) << 1) | (m.dangerFlag ? 1 : 0);
+      u8[p++] = clampInt(m.perfect, 0, 255);
+      u8[p++] = clampInt(m.attempts, 0, 255);
+      u8[p++] = clampInt(m.oTries, 0, 255);
+      u8[p++] = clampInt(m.oMiss, 0, 255);
+      u8[p++] = clampInt(m.l2Fail, 0, 255);
+      u8[p++] = (dayOff >> 8) & 0xff;
+      u8[p++] = dayOff & 0xff;
+    }
+
+    return "K35B:" + bytesToBase64(u8);
   }
 
   function importBackupCode(code) {
     try {
-      const clean = code.trim().replace(/\s+/g, "");
+      const clean = String(code || "").trim().replace(/\s+/g, "");
+      if (!clean) throw new Error("Empty code");
+
+      if (clean.startsWith("K35B:")) {
+        const u8 = base64ToBytes(clean.slice(5));
+        if (u8.length < 4 || (u8.length - 4) % 10 !== 0 || u8[0] !== 3) {
+          throw new Error("Invalid K35B binary payload");
+        }
+        const restoredMastery = {};
+        for (let p = 4; p < u8.length; p += 10) {
+          const idx = (u8[p] << 8) | u8[p + 1];
+          const q = BANK[idx];
+          if (!q) continue;
+          const packed = u8[p + 2];
+          const streak = (packed >> 4) & 0x0f;
+          const stCode = (packed >> 1) & 0x07;
+          const dangerFlag = (packed & 0x01) === 1;
+          const perfect = u8[p + 3];
+          const attempts = u8[p + 4];
+          const oTries = u8[p + 5];
+          const oMiss = u8[p + 6];
+          const l2Fail = u8[p + 7];
+          const dayOff = (u8[p + 8] << 8) | u8[p + 9];
+
+          restoredMastery[q.id] = {
+            streak: streak,
+            perfect: perfect,
+            attempts: attempts,
+            oTries: oTries,
+            oMiss: oMiss,
+            l2Fail: l2Fail,
+            lastDate: offsetToDateStr(dayOff),
+            lastStatus: CODE_TO_STATUS[stCode] || "",
+            dangerFlag: dangerFlag
+          };
+        }
+        state.mastery = restoredMastery;
+        state.settings.gradTarget = (u8[1] === 3) ? 3 : 2;
+        state.settings.shuffle = (u8[2] === 1);
+        state.settings.includeP4InRandom = (u8[3] === 1);
+        state.activeSession = null;
+        saveState(true);
+        const restoredCount = Object.keys(restoredMastery).length;
+        showToast(`短縮コードから復元完了！（${restoredCount}問の履歴を反映）`);
+        render();
+        return;
+      }
+
+      // 旧Ver.2.0形式（JSON Base64）との後方互換復元
       const json = decodeURIComponent(escape(atob(clean)));
       const parsed = JSON.parse(json);
-      if (!parsed || typeof parsed.m !== "object") throw new Error("Invalid format");
+      if (!parsed || typeof parsed.m !== "object") throw new Error("Invalid legacy format");
       state.mastery = parsed.m;
       if (parsed.s) state.settings = Object.assign(state.settings, parsed.s);
+      state.activeSession = null;
       saveState(true);
-      showToast("バックアップから進捗を完全復元しました！");
+      showToast("旧形式バックアップから進捗を完全復元しました！");
       render();
     } catch (e) {
+      console.error(e);
       showToast("復元に失敗しました。コードが途中で切れていないか確認してください。");
     }
+  }
+
+  function downloadBackupFile(code) {
+    const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `kokushi35_backup_${todayStr()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("バックアップファイル(.txt)を保存しました");
   }
 
   function copyText(txt, msg) {
@@ -1070,10 +1238,20 @@ textarea.code-box {
   }
 
   function renderHome(root) {
+    root.onclick = null;
+    root.onchange = null;
     const ov = computeOverallStats();
+    const activeScopePool = BANK.filter(isIncludedByP4Toggle);
+    const activeScopeTotal = activeScopePool.length;
+    const activeScopeUngrad = activeScopePool.filter(q => !isGraduated(q.id)).length;
+    const scopeLabel = state.settings.includeP4InRandom
+      ? `全Phase（${activeScopeTotal}問）`
+      : `Phase 1〜3.5（${activeScopeTotal}問）`;
+    const spotScopeShort = state.settings.includeP4InRandom
+      ? `全${BANK.length}問対象`
+      : `P1〜3.5対象`;
     let html = "";
 
-    // Missing file partial warning check
     if (BANK.length < 208) {
       html += `<div class="banner banner-alert">
         <div><strong>一部のデータファイルが未読込です（現在 ${BANK.length}問）。</strong><br>
@@ -1081,7 +1259,6 @@ textarea.code-box {
       </div>`;
     }
 
-    // Auto-save Resume Banners
     if (state.activeSession && state.activeSession.items.length > 0) {
       const done = state.activeSession.items.filter(it => it.choice !== null && it.conf && (it.conf !== "O" || it.l2Sel.length > 0)).length;
       const tot = state.activeSession.items.length;
@@ -1106,7 +1283,7 @@ textarea.code-box {
             <div style="font-weight:800; color:#15803d;">📋 前回の採点結果・裏解答を保持中</div>
             <div class="muted">${escHtml(r.title)}｜素点 ${r.rawCorrect}/${r.total}・完全〇 ${r.trueCorrect}/${r.total}</div>
           </div>
-          <button class="btn btn-success btn-sm" id="btnOpenLastRes">裏解答を見直す</button>
+          <button class="btn btn-success btn-sm" id="btnOpenLastRes">裏解答・LINE報告を開く</button>
         </div>`;
     }
 
@@ -1143,8 +1320,8 @@ textarea.code-box {
         <div class="section-title"><span>🎯 クイック実戦演習</span></div>
         <div class="toggle-row" style="padding-top:0; margin-bottom:10px;">
           <div>
-            <strong>ランダム出題にPhase 4を含める</strong>
-            <div class="muted">最新GL・略語・症候臨床（1/19〜ON推奨）</div>
+            <strong>ランダム演習・分野別にPhase 4を含める</strong>
+            <div class="muted">最新GL・略語・症候臨床（1/19〜ON推奨・OFF時はPhase 1〜3.5で集計＆出題）</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="chkIncludeP4" ${state.settings.includeP4InRandom ? "checked" : ""}>
@@ -1155,6 +1332,9 @@ textarea.code-box {
           <button class="btn btn-primary" style="flex:1;" id="btnRand50">🎲 統合ランダム50問（未卒業優先）</button>
           <button class="btn btn-outline" id="btnRand20">20問</button>
         </div>
+        <button class="btn btn-warn btn-block" style="margin-bottom:8px;" id="btnSpot10">
+          ⚡ 突発確認 ランダム10問（殿堂入り除外｜${escHtml(spotScopeShort)}・残${activeScopeUngrad}問）
+        </button>
         <button class="btn btn-danger-soft btn-block" id="btnDanger">
           🚨 〇誤答・第2関門落ち リベンジ演習（現在 ${ov.dangerCount}問）
         </button>
@@ -1165,8 +1345,9 @@ textarea.code-box {
       <div class="card">
         <div class="section-title">
           <span>📊 7分野別 習熟度ダッシュボード</span>
-          <span class="muted">完全〇率70%未満を赤強調</span>
+          <span class="badge b-blue">対象：${escHtml(scopeLabel)}</span>
         </div>
+        <div class="muted" style="margin-bottom:10px;">※ Phase別と同じ問題の「科目別ビュー」です（進捗は完全連動・完全〇率70%未満を赤強調）。</div>
         <div class="cat-list">`;
     CATEGORIES.forEach(c => {
       const cs = computeCatStats(c.id);
@@ -1231,12 +1412,11 @@ textarea.code-box {
     html += `
       <div class="btn-row">
         <button class="btn btn-outline" style="flex:1;" id="btnGoHof">🏆 殿堂入り管理（${ov.grad}問）</button>
-        <button class="btn btn-outline" style="flex:1;" id="btnGoSettings">⚙️ 設定・バックアップ</button>
+        <button class="btn btn-outline" style="flex:1;" id="btnGoSettings">⚙️ 設定・週1バックアップ</button>
       </div>`;
 
     root.innerHTML = html;
 
-    // Bind events
     const elResume = document.getElementById("btnResume");
     if (elResume) elResume.onclick = () => { currentView = "quiz"; render(); };
     const elDiscard = document.getElementById("btnDiscardSess");
@@ -1253,9 +1433,11 @@ textarea.code-box {
     document.getElementById("chkIncludeP4").onchange = (e) => {
       state.settings.includeP4InRandom = e.target.checked;
       saveState(true);
+      render();
     };
     document.getElementById("btnRand50").onclick = () => startRandomQuiz(50);
     document.getElementById("btnRand20").onclick = () => startRandomQuiz(20);
+    document.getElementById("btnSpot10").onclick = () => startSpotCheck10();
     document.getElementById("btnDanger").onclick = () => startDangerQuiz();
 
     root.querySelectorAll("[data-cat-ungrad]").forEach(btn => {
@@ -1326,7 +1508,6 @@ textarea.code-box {
             <button type="button" class="conf-btn ${it.conf === 'X' ? 'sel-X' : ''}" data-qidx="${idx}" data-conf="X">✕ 勘・不明</button>
           </div>`;
 
-      // Case A: Level 2 inline ONLY when O is selected
       if (it.conf === "O") {
         html += `
           <div class="l2-box">
@@ -1363,7 +1544,6 @@ textarea.code-box {
 
     document.getElementById("btnGrade").onclick = () => gradeActiveSession();
 
-    // Event delegation on root for crisp fast taps without full-page flicker!
     root.onclick = (e) => {
       const cbtn = e.target.closest(".choice-btn");
       if (cbtn) {
@@ -1488,7 +1668,6 @@ textarea.code-box {
     const truePct = Math.round((res.trueCorrect / res.total) * 100);
     const oHitPct = res.oCount ? Math.round((res.trueCorrect / res.oCount) * 100) : 0;
 
-    // Session category breakdown
     const catMap = {};
     res.records.forEach(r => {
       if (!catMap[r.cat]) catMap[r.cat] = { tot: 0, raw: 0, perf: 0, omiss: 0, l2fail: 0 };
@@ -1536,9 +1715,12 @@ textarea.code-box {
 
         ${res.sameDayNotice > 0 ? `<div class="muted" style="margin-bottom:8px; color:#b45309;">※ 本日2回目以上の連続完全〇が${res.sameDayNotice}問含まれます（長期定着のため別日での再確認も推奨）。</div>` : ""}
 
-        <div class="btn-row" style="margin-bottom:10px;">
-          <button class="btn btn-success" style="flex:1;" id="btnCopyLine">📋 LINE報告テキストをコピー</button>
+        <div class="btn-row" style="margin-bottom:6px;">
+          <button class="btn btn-success" style="flex:1;" id="btnCopyLine">📋 【毎回送信】LINE報告テキストをコピー</button>
           <button class="btn btn-primary" id="btnBackHome">ホームへ</button>
+        </div>
+        <div class="info-strip">
+          <strong>送信の使い分け：</strong> 普段の演習後は上の<strong>「LINE報告テキスト」だけ</strong>送ればOKです（約500〜800文字）。設定画面の「セーブコード」は<strong>週1回のバックアップ＆監査用</strong>です。
         </div>
 
         <table class="mini-table">
@@ -1556,7 +1738,6 @@ textarea.code-box {
     });
     html += `</tbody></table></div>`;
 
-    // Filter & Review list
     const filtered = res.records.filter(r => {
       if (resultFilter === "danger") return r.status === "omiss" || r.status === "l2fail";
       if (resultFilter === "review") return r.status !== "perfect";
@@ -1688,6 +1869,8 @@ textarea.code-box {
     root.onclick = null;
     root.onchange = null;
     const code = exportBackupCode();
+    const charLen = code.length;
+    const withinLine = charLen <= 10000;
 
     let html = `
       <div class="card">
@@ -1720,20 +1903,30 @@ textarea.code-box {
       </div>
 
       <div class="card">
-        <div class="section-title"><span>💾 進捗バックアップ（iPhoneデータ消去保険）</span></div>
-        <div class="muted">
-          Safariの7日間データ自動消去や機種変更に備え、週1回このセーブコードをLINE等へメモ保存しておくと10秒で復元できます。
+        <div class="section-title">
+          <span>💾 週1バックアップ＆監査用セーブコード（短縮版）</span>
+          <span class="badge ${withinLine ? 'b-green' : 'b-red'}">現在 ${charLen}文字 ${withinLine ? '（LINE送信OK ✅）' : '（超過注意）'}</span>
+        </div>
+        <div class="info-strip">
+          <strong>※ 毎回の演習報告には不要です</strong>（毎回は採点結果画面の「LINE報告テキスト」のみ送信）。<br>
+          このセーブコードは<strong>週1回のデータ消去保険・指導担当への手元カルテ共有用</strong>です。全208問解答済でも約2,800文字に圧縮されるためLINE1通でそのまま送れます。
         </div>
         <textarea class="code-box" id="taExport" readonly>${escHtml(code)}</textarea>
         <div class="btn-row" style="margin-top:8px;">
-          <button class="btn btn-primary btn-sm" id="btnCopyBackup">セーブコードをコピー</button>
+          <button class="btn btn-primary btn-sm" id="btnCopyBackup">📋 短縮セーブコードをコピー</button>
+          <button class="btn btn-outline btn-sm" id="btnDownloadBackup">📁 ファイル(.txt)で保存</button>
         </div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-        <div style="font-weight:800; font-size:0.86rem;">セーブコードから復元</div>
-        <textarea class="code-box" id="taImport" placeholder="ここに保存しておいたセーブコードを貼り付けて「復元する」を押してください"></textarea>
+        <div style="font-weight:800; font-size:0.86rem;">セーブコードから復元（指導者の手元再現・データ復旧）</div>
+        <div class="muted">短縮版（<code>K35B:</code>〜）および旧Ver.2.0コードの両方に対応しています。</div>
+        <textarea class="code-box" id="taImport" placeholder="ここにセーブコードを貼り付けて「復元する」を押してください"></textarea>
         <div class="btn-row" style="margin-top:8px;">
           <button class="btn btn-warn btn-sm" id="btnImportBackup">このコードから復元する</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;">
+            📂 .txtファイルから復元
+            <input type="file" id="fileImportBackup" accept=".txt,.json,text/plain" style="display:none;">
+          </label>
         </div>
       </div>
 
@@ -1754,13 +1947,27 @@ textarea.code-box {
       state.settings.shuffle = e.target.checked;
       saveState(false);
     };
-    document.getElementById("btnCopyBackup").onclick = () => copyText(code, "セーブコードをコピーしました！");
+    document.getElementById("btnCopyBackup").onclick = () => copyText(code, `短縮セーブコード（${charLen}文字）をコピーしました！`);
+    document.getElementById("btnDownloadBackup").onclick = () => downloadBackupFile(code);
     document.getElementById("btnImportBackup").onclick = () => {
       const val = document.getElementById("taImport").value;
       if (!val.trim()) { showToast("セーブコードを貼り付けてください"); return; }
       if (confirm("現在の進捗を貼り付けたセーブコードの内容で上書き復元しますか？")) {
         importBackupCode(val);
       }
+    };
+    document.getElementById("fileImportBackup").onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || "");
+        if (confirm(`ファイル「${file.name}」の内容で現在の進捗を上書き復元しますか？`)) {
+          importBackupCode(text);
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file, "utf-8");
     };
     document.getElementById("btnResetAll").onclick = () => {
       if (confirm("本当にすべての学習履歴を初期化しますか？（セーブコードの控えは取りましたか？）")) {
