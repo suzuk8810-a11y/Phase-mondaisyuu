@@ -744,13 +744,14 @@ textarea.code-box {
 
   function computePhaseStats(phaseId) {
     const list = BANK.filter(q => q.phase === phaseId);
-    let total = list.length, grad = 0, ungrad = 0;
+    let total = list.length, grad = 0, ungrad = 0, oral = 0;
     list.forEach(q => {
       if (isGraduated(q.id)) grad++;
+      else if (isOralTransfer(q.id)) oral++;
       else ungrad++;
     });
     return {
-      total, grad, ungrad,
+      total, grad, ungrad, oral,
       gradPct: total ? Math.round((grad / total) * 100) : 0
     };
   }
